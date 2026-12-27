@@ -30,7 +30,8 @@
     "pretest:coverage": "node tools/prepare-data.mjs",
     "cf:build": "node tools/prepare-data.mjs && opennextjs-cloudflare build",
     "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
-    "cf:deploy": "npm run cf:build && opennextjs-cloudflare deploy"
+    "cf:deploy": "npm run cf:build && opennextjs-cloudflare deploy",
+    "vercel:deploy": "npx vercel@latest pull --yes --environment=production && npx vercel@latest build --prod && npx vercel@latest deploy --prebuilt --prod --archive=tgz"
   },
   "dependencies": {
     "next": "16.5.3",

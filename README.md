@@ -20,7 +20,7 @@ npm run usuario -- tu-correo@ejemplo.com                                     # c
 
 Crea `.env.local` con las dos variables (ver `.env.example`) y corre `npm run dev`. Abre http://localhost:3000/es/login.
 
-Sin `data/resumen.json` el panel muestra **datos de ejemplo inventados**, con un aviso. Cómo se generan y qué contienen los datos: [docs/DATOS.md](docs/DATOS.md). Publicarlo en Cloudflare: [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
+Sin `data/resumen.json` el panel muestra **datos de ejemplo inventados**, con un aviso. Cómo se generan y qué contienen los datos: [docs/DATOS.md](docs/DATOS.md). Publicarlo en Vercel o Cloudflare: [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
 
 ## Configurar el repo
 

@@ -1,10 +1,39 @@
-# Despliegue en Cloudflare Workers
+# Despliegue
 
-La app está lista para Cloudflare Workers con [OpenNext](https://opennext.js.org/cloudflare), en el plan gratis (100,000 peticiones al día). **Todavía no está publicada.** Se eligió Cloudflare porque el plan gratis de Vercel solo admite uso personal o no comercial.
+Hay dos opciones: **Vercel** o **Cloudflare Workers**. En las dos, el despliegue de producción se hace **desde tu PC**, porque los datos reales (`data/resumen.json`) solo existen ahí y nunca pasan por GitHub.
 
-El despliegue se hace **desde tu PC**, porque los datos reales (`data/resumen.json`) solo existen ahí y nunca pasan por GitHub.
+## Vercel
 
-## Una sola vez
+> El plan gratis de Vercel (Hobby) es solo para uso personal o no comercial, según sus términos. Para uso de la empresa corresponde el plan Pro, o Cloudflare (abajo).
+
+`vercel.json` apaga el despliegue automático de `main`: si conectas el repo a Vercel, un push a `main` no reemplaza producción con los datos de ejemplo. Las vistas previas de los PR siguen funcionando, con datos de ejemplo.
+
+### Una sola vez
+
+1. `npx vercel@latest login`
+2. `npx vercel@latest link` y crea o elige el proyecto `suchelproquimia`.
+3. Guarda las variables de producción (te pide el valor; no queda en ningún archivo del repo):
+   ```powershell
+   npx vercel@latest env add PANEL_USERS production
+   npx vercel@latest env add SESSION_SECRET production
+   ```
+
+### Cada vez que publiques
+
+```powershell
+python tools/exportar_agregados.py C:\projects\sp\SuchelProquimia_v2.db
+npm run vercel:deploy
+```
+
+`vercel:deploy` construye en tu PC (`vercel build`, que usa tu `data/resumen.json`) y sube solo el resultado ya construido (`--prebuilt`). El código fuente y `data/resumen.json` no se suben como archivos: el resumen viaja dentro del código del servidor y no queda en los archivos públicos.
+
+Si cambias `PANEL_USERS` o `SESSION_SECRET`, vuelve a correr `npm run vercel:deploy` para que tome los valores nuevos.
+
+## Cloudflare Workers
+
+Con [OpenNext](https://opennext.js.org/cloudflare), en el plan gratis (100,000 peticiones al día).
+
+### Una sola vez
 
 1. Crea una cuenta gratis en Cloudflare.
 2. En la carpeta del repo: `npx wrangler login`.
@@ -15,7 +44,7 @@ El despliegue se hace **desde tu PC**, porque los datos reales (`data/resumen.js
    ```
    `PANEL_USERS` lleva las líneas de `npm run usuario`, separadas con `;`.
 
-## Cada vez que publiques
+### Cada vez que publiques
 
 ```powershell
 python tools/exportar_agregados.py C:\projects\sp\SuchelProquimia_v2.db
@@ -28,8 +57,8 @@ Para probar antes en tu PC con el mismo motor de Cloudflare: crea `.dev.vars` co
 
 ## Usuarios
 
-- **Agregar:** `npm run usuario -- correo@ejemplo.com`, suma la línea a `PANEL_USERS` y vuelve a guardar el secreto.
-- **Quitar:** borra su línea y vuelve a guardar el secreto. Su sesión deja de valer al momento.
+- **Agregar:** `npm run usuario -- correo@ejemplo.com`, suma la línea a `PANEL_USERS` (separadas con `;`), vuelve a guardar la variable y vuelve a publicar.
+- **Quitar:** borra su línea, guarda la variable y vuelve a publicar. Su sesión deja de valer en ese momento.
 - Las sesiones duran 12 horas.
 
 ## Pendiente de mejorar

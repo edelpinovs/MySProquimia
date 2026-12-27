@@ -44,4 +44,4 @@ Al publicar, el resumen viaja dentro del código del servidor (no en los archivo
 
 1. Actualiza la base v2 en tu PC.
 2. Vuelve a correr `tools/exportar_agregados.py`.
-3. Si está publicado, vuelve a desplegar desde tu PC (`npm run cf:deploy`).
+3. Si está publicado, vuelve a desplegar desde tu PC (`npm run vercel:deploy` o `npm run cf:deploy`).
