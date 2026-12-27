@@ -1,14 +1,14 @@
 # Suchel Proquimia
 
-Plataforma web de Suchel Proquimia. **Fase 1:** sitio base y panel privado de analítica de ventas, con login para pocos usuarios. Siguen el catálogo público, el asistente de soluciones de limpieza y el módulo de marketing.
+Plataforma web de Suchel Proquimia. **Fase 1:** sitio base y panel privado de analítica de ventas, con login para pocos usuarios. **Fase 2:** catálogo público de productos, soluciones por sector y dónde comprar. Siguen el asistente de soluciones de limpieza y el módulo de marketing.
 
-| Parte                                | Quién la ve                    | Estado |
-| ------------------------------------ | ------------------------------ | ------ |
-| Inicio                               | Público                        | Fase 1 |
-| Panel de analítica (`/es/panel`)     | Solo usuarios de `PANEL_USERS` | Fase 1 |
-| Catálogo, soluciones y dónde comprar | Público                        | Fase 2 |
-| Asistente de limpieza                | Público                        | Fase 3 |
-| Marketing (propuestas)               | Privado                        | Fase 4 |
+| Parte                                | Quién la ve                    | Estado                          |
+| ------------------------------------ | ------------------------------ | ------------------------------- |
+| Inicio                               | Público                        | Fase 1                          |
+| Panel de analítica (`/es/panel`)     | Solo usuarios de `PANEL_USERS` | Fase 1                          |
+| Catálogo, soluciones y dónde comprar | Público                        | Fase 2 (ver `docs/CATALOGO.md`) |
+| Asistente de limpieza                | Público                        | Fase 3                          |
+| Marketing (propuestas)               | Privado                        | Fase 4                          |
 
 ## Usar el panel en tu PC
 
@@ -62,8 +62,9 @@ Requiere Node 24 (ver `.nvmrc`; funciona desde 22.12), Python 3 y [GitHub CLI](h
 src/app/[lang]/   Páginas, con el idioma como primer segmento de la URL
 src/app/api/      Rutas de API (incluye GET /api/health para monitoreo)
 src/i18n/         Idiomas de la app, detección del idioma y diccionarios
-src/lib/          Lógica reutilizable, con sus pruebas *.test.ts al lado (analytics/, auth/)
+src/lib/          Lógica reutilizable, con sus pruebas *.test.ts al lado (analytics/, auth/, catalog/)
 src/server/       Código que solo corre en el servidor (sesión)
+content/catalogo/ Productos, soluciones por sector y dónde comprar (público, sin precios)
 data/             ejemplo.json (inventado, versionado); resumen.json (real, ignorado por git)
 src/proxy.ts      Redirige / al idioma del navegador
 tools/            exportar_agregados.py, usuario.mjs, datos de ejemplo y scripts de GitHub

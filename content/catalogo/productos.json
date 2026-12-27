@@ -1,0 +1,357 @@
+{
+  "source": "Catálogo de Suchel Proquimia en Notion (DB.ProductosCatalogo), revisado el 27 de diciembre de 2026. Sin precios.",
+  "products": [
+    {
+      "slug": "netcal",
+      "name": "NETCAL",
+      "type": "Anticalcáreo",
+      "sector": "banos",
+      "summary": "Limpiador anticalcáreo para eliminar manchas de cal, jabón y suciedad incrustada en sanitarios, grifería, lavamanos y duchas.",
+      "presentations": ["1 kg", "2 kg", "5 kg"],
+      "inStores": true
+    },
+    {
+      "slug": "wc-6",
+      "name": "WC-6",
+      "type": "Desincrustante y desodorizante",
+      "sector": "banos",
+      "summary": "Detergente, desodorizante y limpiador para el interior de inodoros y urinarios. Elimina suciedad, sarro y cal.",
+      "presentations": ["1 kg"],
+      "packs": ["12 × 1 kg (caja)", "4 × 5 kg (caja)"],
+      "inStores": true
+    },
+    {
+      "slug": "teide",
+      "name": "TEIDE",
+      "type": "Lavavajillas manual",
+      "sector": "cocinas",
+      "summary": "Detergente concentrado para el lavado a mano de vajillas y cristalerías, con alto poder desengrasante y agentes dermoprotectores.",
+      "presentations": ["5 kg", "20 kg"],
+      "inStores": true
+    },
+    {
+      "slug": "supervix",
+      "name": "SUPERVIX",
+      "type": "Desengrasante en frío",
+      "sector": "cocinas",
+      "summary": "Desengrasante enérgico para suciedad grasa y tenaz. Ideal para superficies de trabajo, campanas extractoras, filtros, suelos no abrillantados y superficies de cocina.",
+      "presentations": ["1 kg", "2 kg", "5 kg", "20 kg", "25 kg"],
+      "inStores": true
+    },
+    {
+      "slug": "clean-plac",
+      "name": "CLEAN PLAC",
+      "type": "Desengrasante en caliente",
+      "sector": "cocinas",
+      "summary": "Detergente alcalino con alto poder desengrasante para limpiar hornos y planchas en la industria alimentaria y la restauración colectiva.",
+      "presentations": ["1 kg", "2 kg", "5 kg"],
+      "inStores": true
+    },
+    {
+      "slug": "asepcol",
+      "name": "ASEPCOL",
+      "type": "Desinfectante hidroalcohólico",
+      "sector": "cocinas",
+      "summary": "Desinfectante bactericida hidroalcohólico para superficies en contacto con alimentos. Se evapora rápido y no deja residuos.",
+      "features": [
+        "Indicado para pulverizar sobre utensilios, tablas de corte y cuchillos.",
+        "Desinfección rápida en entornos alimentarios."
+      ],
+      "presentations": ["750 ml", "4 kg"],
+      "packs": ["12 × 1 kg (caja)", "4 × 4 kg (caja)", "20 kg (garrafa)"],
+      "inStores": false
+    },
+    {
+      "slug": "neutro-gel",
+      "name": "NEUTRO GEL",
+      "type": "Gel limpiador multiusos",
+      "sector": "cocinas",
+      "summary": "Gel limpiador de fórmula suave para la limpieza de diversas superficies en hogares, oficinas y entornos industriales.",
+      "usage": "Aplicar sobre la superficie, frotar con un paño o esponja y enjuagar con agua. Repetir si hace falta.",
+      "packs": ["20 kg (garrafa)"],
+      "presentations": [],
+      "inStores": false
+    },
+    {
+      "slug": "deosol",
+      "name": "DEOSOL",
+      "type": "Desinfectante y desodorizante",
+      "sector": "cocinas",
+      "summary": "Desinfectante y desodorizante que elimina malos olores. Para baños, cocinas, áreas industriales y espacios públicos.",
+      "usage": "Aplicar sobre la superficie, dejar actuar unos minutos y enjuagar con agua.",
+      "presentations": ["20 kg"],
+      "inStores": false
+    },
+    {
+      "slug": "licuasol",
+      "name": "LICUASOL",
+      "type": "Detergente para lavavajillas",
+      "sector": "cocinas",
+      "summary": "Detergente de alto rendimiento para máquinas lavavajillas en aguas de dureza media. Deja la vajilla limpia e higienizada.",
+      "features": ["No usar sobre materiales sensibles a los álcalis, como el aluminio."],
+      "usage": "Dosificación automática de 0,8 a 3,0 g por litro de agua, según la suciedad y la dureza del agua.",
+      "presentations": ["30 kg"],
+      "inStores": false
+    },
+    {
+      "slug": "vix-clor",
+      "name": "VIX-CLOR",
+      "type": "Desinfectante clorado",
+      "sector": "cocinas",
+      "summary": "Desinfectante y blanqueador a base de cloro para limpiar y desinfectar superficies en cocinas, baños y áreas industriales.",
+      "usage": "Aplicar sobre la superficie, dejar actuar unos minutos y enjuagar con agua.",
+      "packs": ["20 kg (garrafa)"],
+      "presentations": [],
+      "inStores": false
+    },
+    {
+      "slug": "brustone",
+      "name": "BRUSTONE",
+      "type": "Desincrustante ácido",
+      "sector": "cocinas",
+      "summary": "Detergente ácido para eliminar incrustaciones calcáreas y residuos minerales en lavavajillas, tuberías, circuitos y la industria alimentaria.",
+      "presentations": ["25 kg"],
+      "inStores": false
+    },
+    {
+      "slug": "neutrovix",
+      "name": "NEUTROVIX",
+      "type": "Detergente alcalino con espuma",
+      "sector": "cocinas",
+      "summary": "Detergente ligeramente alcalino para el lavado manual y por espuma de superficies, maquinaria y utensilios de la industria alimentaria.",
+      "features": [
+        "Desengrasa en frío suciedad proteica, grasas y aceites.",
+        "Espuma compacta que se mantiene en superficies verticales."
+      ],
+      "packs": ["20 kg (garrafa)"],
+      "presentations": [],
+      "inStores": false
+    },
+    {
+      "slug": "vitasan",
+      "name": "VITASAN",
+      "type": "Gel dermoprotector",
+      "sector": "higiene-personal",
+      "summary": "Gel con fragancia floral para la higiene personal diaria: lavado de manos y cuerpo.",
+      "presentations": [],
+      "inStores": true
+    },
+    {
+      "slug": "derjabon",
+      "name": "DERJABON",
+      "type": "Jabón para manos",
+      "sector": "higiene-personal",
+      "summary": "Jabón detergente para limpiar y proteger las manos, con una fórmula que aporta hidratación y suavidad.",
+      "presentations": ["5 kg"],
+      "inStores": true
+    },
+    {
+      "slug": "vita-asepsol",
+      "name": "VITA ASEPSOL",
+      "type": "Antiséptico de manos",
+      "sector": "higiene-personal",
+      "summary": "Solución hidroalcohólica antiséptica sin perfume para la desinfección de manos. Para hospitales, desinfección quirúrgica y manipulación de alimentos.",
+      "usage": "Aplicar sobre manos limpias y secas, frotar al menos 30 segundos y dejar evaporar. Para desinfección quirúrgica, dos aplicaciones de 3 ml.",
+      "presentations": ["4 kg"],
+      "packs": ["12 × 1 kg (caja)", "4 × 4 kg (caja)"],
+      "inStores": false
+    },
+    {
+      "slug": "acariz",
+      "name": "ACARIZ",
+      "type": "Suavizante",
+      "sector": "lavanderia",
+      "summary": "Suavizante de alto rendimiento para todo tipo de tejidos y fibras textiles.",
+      "presentations": ["20 kg"],
+      "inStores": true
+    },
+    {
+      "slug": "klisol",
+      "name": "KLISOL",
+      "type": "Detergente alcalino para lavandería",
+      "sector": "lavanderia",
+      "summary": "Detergente líquido alcalino concentrado para lavanderías industriales. Elimina grasas y aceites en todo tipo de fibras, excepto lana y nailon.",
+      "features": [
+        "Rinde bien en aguas duras y a bajas temperaturas.",
+        "Espuma controlada que facilita el aclarado."
+      ],
+      "presentations": [],
+      "inStores": true
+    },
+    {
+      "slug": "soft-plus",
+      "name": "SOFT PLUS",
+      "type": "Suavizante con microperlas",
+      "sector": "lavanderia",
+      "summary": "Suavizante que aporta frescura, suavidad y perfume duradero, sobre todo en algodón y mezclas. Facilita el secado y el planchado y funciona en aguas duras.",
+      "features": ["Apto para sistemas de dosificación automática en lavanderías industriales."],
+      "presentations": [],
+      "inStores": true
+    },
+    {
+      "slug": "floop-total",
+      "name": "FLOOP TOTAL",
+      "type": "Cápsulas de detergente",
+      "sector": "lavanderia",
+      "summary": "Cápsulas hidrosolubles de detergente líquido concentrado con suavizante.",
+      "presentations": [],
+      "inStores": true,
+      "isNew": true
+    },
+    {
+      "slug": "sanibril",
+      "name": "SANIBRIL",
+      "type": "Higienizante",
+      "sector": "multiusos",
+      "summary": "Detergente para superficies duras en sanitarios: paredes, bañeras, suelos y superficies en general. Deja un olor fresco.",
+      "presentations": ["1 kg", "5 kg"],
+      "inStores": true
+    },
+    {
+      "slug": "amon",
+      "name": "AMON",
+      "type": "Detergente amoniacal",
+      "sector": "multiusos",
+      "summary": "Detergente amoniacal multiusos para superficies duras, sanitarios, azulejos, mármol, suelos, cromados y esmaltados. Limpia sin rayar y seca rápido.",
+      "presentations": ["5 kg", "20 kg", "25 kg"],
+      "inStores": true
+    },
+    {
+      "slug": "stel-conservacion",
+      "name": "STEL CONSERVACIÓN",
+      "type": "Detergente neutro para mármol",
+      "sector": "suelos",
+      "summary": "Detergente neutro para el lavado manual de suelos encerados y cristalizados.",
+      "presentations": ["5 kg"],
+      "inStores": true
+    },
+    {
+      "slug": "magic",
+      "name": "MAGIC",
+      "type": "Abrillantador de acero inoxidable",
+      "sector": "suelos",
+      "summary": "Abrillantador de acero inoxidable que deja una película protectora, brillante y antiestática que repele la suciedad y la grasa.",
+      "features": ["No agresivo para acero, cromo y aluminio."],
+      "usage": "Con la superficie limpia y seca, pulverizar un poco sobre un paño seco y frotar hasta lograr el brillo.",
+      "presentations": ["750 ml"],
+      "inStores": false
+    },
+    {
+      "slug": "procloro",
+      "name": "PROCLORO",
+      "type": "Cloro líquido",
+      "sector": "piscinas",
+      "summary": "Desinfectante a base de hipoclorito de sodio estabilizado para clorar el agua de piscinas. Contiene 11 g de cloro activo.",
+      "usage": "Aplicar de 5 a 15 g por metro cúbico de agua.",
+      "presentations": ["20 kg"],
+      "inStores": true
+    },
+    {
+      "slug": "procloro-polvo",
+      "name": "PROCLORO POLVO",
+      "type": "Cloro en polvo",
+      "sector": "piscinas",
+      "summary": "Cloro en polvo de disolución lenta a base de ácido tricloroisocianúrico para desinfectar el agua de la piscina. Incluye estabilizador frente al sol.",
+      "usage": "Con el pH entre 7,2 y 7,6, mantener un cloro residual de 0,6 a 1,5 ppm añadiendo cada día unos 1 g por cada 1.000 litros de agua. Aumentar la dosis con calor, tormentas o uso intenso.",
+      "packs": ["50 kg"],
+      "presentations": [],
+      "inStores": false
+    },
+    {
+      "slug": "procloro-tabletas",
+      "name": "PROCLORO TABLETAS",
+      "type": "Cloro en tabletas",
+      "sector": "piscinas",
+      "summary": "Tabletas de 200 g de ácido tricloroisocianúrico de disolución lenta para la desinfección continua del agua, a mano o con dosificador automático.",
+      "presentations": ["4 kg (cubeta)"],
+      "inStores": false
+    },
+    {
+      "slug": "alganet",
+      "name": "ALGANET",
+      "type": "Alguicida",
+      "sector": "piscinas",
+      "summary": "Alguicida superconcentrado y sin espuma para el control de algas en piscinas y otros cuerpos de agua.",
+      "presentations": [],
+      "inStores": true
+    },
+    {
+      "slug": "algapol",
+      "name": "ALGAPOL",
+      "type": "Alguicida y bactericida",
+      "sector": "piscinas",
+      "summary": "Alguicida y bactericida concentrado para tratar todo tipo de algas, incluidas las resistentes al cloro.",
+      "presentations": [],
+      "inStores": true
+    },
+    {
+      "slug": "deflocar",
+      "name": "DEFLOCAR",
+      "type": "Floculante",
+      "sector": "piscinas",
+      "summary": "Floculante y coagulante de partículas en suspensión para el tratamiento del agua de piscina.",
+      "presentations": [],
+      "inStores": true
+    },
+    {
+      "slug": "ph-minus",
+      "name": "PH MINUS",
+      "type": "Reductor de pH",
+      "sector": "piscinas",
+      "summary": "Aditivo corrector que baja el pH del agua de piscina.",
+      "presentations": [],
+      "inStores": true
+    },
+    {
+      "slug": "ph-plus",
+      "name": "PH PLUS",
+      "type": "Aumentador de pH",
+      "sector": "piscinas",
+      "summary": "Aditivo líquido que sube el pH del agua de piscina y ayuda a flocular.",
+      "presentations": [],
+      "inStores": true
+    },
+    {
+      "slug": "nuevo-solimp",
+      "name": "NUEVO SOLIMP",
+      "type": "Desincrustante para bordillos",
+      "sector": "piscinas",
+      "summary": "Desincrustante con poder detergente para limpiar bordillos de piscinas y otras superficies con depósitos minerales.",
+      "packs": ["20 kg (garrafa)"],
+      "presentations": [],
+      "inStores": false
+    },
+    {
+      "slug": "aquavert-fresh",
+      "name": "AQUAVERT FRESH",
+      "type": "Ambientador germicida",
+      "sector": "amas-de-llave",
+      "summary": "Ambientador y desinfectante a base de ácido hipocloroso para aire y superficies en habitaciones, oficinas y áreas públicas.",
+      "usage": "Pulverizar en el aire y sobre superficies. No requiere enjuague.",
+      "presentations": ["750 ml"],
+      "packs": ["12 × 1 kg (caja)", "4 × 4 kg (caja)"],
+      "inStores": false
+    },
+    {
+      "slug": "aquavert-air",
+      "name": "AQUAVERT AIR",
+      "type": "Ambientador germicida",
+      "sector": "amas-de-llave",
+      "summary": "Ambientador y desinfectante a base de ácido hipocloroso para aire y superficies en hogares, oficinas y espacios públicos.",
+      "usage": "Rociar en el aire y sobre superficies. No requiere enjuague.",
+      "presentations": ["750 ml"],
+      "packs": ["12 × 1 kg (caja)", "4 × 4 kg (caja)"],
+      "inStores": false
+    },
+    {
+      "slug": "misternet",
+      "name": "MISTERNET",
+      "type": "Limpiacristales",
+      "sector": "amas-de-llave",
+      "summary": "Detergente multiusos concentrado que limpia y abrillanta cristales, azulejos, fórmica y superficies metálicas sin dejar velos.",
+      "usage": "Pulverizar sobre la superficie, frotar con un paño y abrillantar con un paño seco.",
+      "presentations": ["750 ml"],
+      "inStores": false
+    }
+  ]
+}
