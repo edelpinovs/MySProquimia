@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Professional template",
+    "title": "suchelproquimia",
     "description": "Project created from the professional template."
   },
   "home": {
-    "heading": "Professional template",
+    "heading": "suchelproquimia",
     "intro": "Edit src/app/[lang]/page.tsx to get started.",
     "slugLabel": "Project identifier"
   }
