@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ### Añadido
 
+- Fase 2: catálogo público con 35 productos en 8 sectores, búsqueda y filtro por sector, ficha de cada producto, soluciones por sector (qué producto usar para cada tarea) y página de dónde comprar con tienda en línea y mapa de puntos de venta. Datos en `content/catalogo/`, sin precios.
 - Fase 1: panel privado de analítica de ventas (año, mes, familia, producto, mercado, zona, provincia) con login para varios usuarios, datos de ejemplo y `tools/exportar_agregados.py` para generar el resumen real en la PC.
 - Configuración para desplegar en Cloudflare Workers con OpenNext.
 - Proyecto creado desde la plantilla profesional: Next.js + TypeScript con rutas por idioma, ESLint, Prettier, Vitest con cobertura, Conventional Commits, CI en GitHub Actions y Dependabot.

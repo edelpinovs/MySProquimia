@@ -3,16 +3,81 @@
     "title": "Suchel Proquimia",
     "description": "Soluciones profesionales de limpieza e higiene: catálogo, asesoría y análisis."
   },
+  "nav": {
+    "label": "Navegación principal",
+    "home": "Inicio",
+    "catalog": "Catálogo",
+    "solutions": "Soluciones",
+    "stores": "Dónde comprar"
+  },
   "home": {
     "heading": "Suchel Proquimia",
     "intro": "Soluciones profesionales de limpieza e higiene para hoteles, cocinas, lavanderías, piscinas y más.",
     "soon": "Próximamente",
     "modules": {
-      "catalog": "Catálogo de productos y soluciones",
-      "assistant": "Asistente para elegir producto, dosis y plan de limpieza",
-      "stores": "Dónde comprar"
+      "catalog": "Catálogo de productos",
+      "catalogText": "Fichas con uso, presentaciones y disponibilidad.",
+      "solutions": "Soluciones por sector",
+      "solutionsText": "Qué producto usar en cocinas, baños, piscinas y más.",
+      "stores": "Dónde comprar",
+      "storesText": "Tienda en línea y mapa de puntos de venta.",
+      "assistant": "Asistente para elegir producto, dosis y plan de limpieza"
     },
     "panelLink": "Acceso al panel privado"
+  },
+  "catalog": {
+    "heading": "Catálogo de productos",
+    "intro": "Productos profesionales de limpieza e higiene de Suchel Proquimia.",
+    "searchLabel": "Buscar producto",
+    "searchPlaceholder": "Ej.: desengrasante, cloro, cal",
+    "searchButton": "Buscar",
+    "allSectors": "Todos",
+    "results": "productos",
+    "noResults": "No hay productos que coincidan. Prueba con otra palabra o quita el filtro de sector.",
+    "clear": "Quitar filtros",
+    "inStores": "En tiendas",
+    "onRequest": "Consultar disponibilidad",
+    "isNew": "Nuevo",
+    "contentLanguage": "La información de los productos está en español."
+  },
+  "product": {
+    "back": "Volver al catálogo",
+    "sector": "Sector",
+    "features": "Características",
+    "usage": "Modo de uso",
+    "presentations": "Presentaciones",
+    "packs": "Embalaje",
+    "availability": "Disponibilidad",
+    "inStores": "A la venta en tiendas Suchel Proquimia.",
+    "onRequest": "Consulta la disponibilidad en la tienda en línea o en un punto de venta.",
+    "whereToBuy": "Ver dónde comprar",
+    "usedFor": "Recomendado para",
+    "related": "Otros productos del sector",
+    "safety": "Lee siempre la etiqueta y la ficha de seguridad antes de usar el producto. Mantener fuera del alcance de los niños."
+  },
+  "solutions": {
+    "heading": "Soluciones por sector",
+    "intro": "Elige tu área de trabajo y encuentra el producto para cada tarea.",
+    "products": "productos",
+    "needColumn": "Tarea",
+    "productsColumn": "Productos",
+    "allSolutions": "Todas las soluciones",
+    "seeProducts": "Ver productos del sector"
+  },
+  "stores": {
+    "heading": "Dónde comprar",
+    "intro": "Compra en línea o encuentra el punto de venta más cercano.",
+    "onlineTitle": "Tienda en línea",
+    "onlineText": "Pide los productos desde la tienda oficial.",
+    "onlineButton": "Ir a la tienda en línea",
+    "mapTitle": "Puntos de venta",
+    "mapText": "Mapa con las tiendas donde encontrar los productos.",
+    "mapOpen": "Abrir el mapa en otra pestaña",
+    "mapFrameTitle": "Mapa de puntos de venta de Suchel Proquimia",
+    "siteTitle": "Sitio oficial",
+    "siteText": "Información de la empresa y contacto.",
+    "siteButton": "Ir al sitio oficial",
+    "newTab": "(se abre en otra pestaña)"
   },
   "login": {
     "heading": "Panel privado",

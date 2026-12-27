@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import "../globals.css";
+import { SiteHeader } from "./site-header";
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -18,9 +19,13 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
+  const { nav } = await getDictionary(lang);
   return (
     <html lang={lang}>
-      <body>{children}</body>
+      <body>
+        <SiteHeader lang={lang} nav={nav} />
+        {children}
+      </body>
     </html>
   );
 }

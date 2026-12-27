@@ -1,0 +1,99 @@
+{
+  "sectors": [
+    {
+      "key": "cocinas",
+      "name": "Cocinas y hostelería",
+      "intro": "Vajilla, grasa, hornos y desinfección de superficies en contacto con alimentos.",
+      "tasks": [
+        { "need": "Lavar vajilla y cristalería a mano", "products": ["teide"] },
+        { "need": "Lavar en máquina lavavajillas", "products": ["licuasol"] },
+        { "need": "Quitar cal de lavavajillas y circuitos", "products": ["brustone"] },
+        {
+          "need": "Desengrasar campanas, filtros y superficies",
+          "products": ["supervix", "neutrovix"]
+        },
+        { "need": "Limpiar hornos y planchas", "products": ["clean-plac"] },
+        { "need": "Desinfectar superficies y utensilios", "products": ["asepcol", "vix-clor"] },
+        { "need": "Limpieza general de superficies", "products": ["neutro-gel"] }
+      ]
+    },
+    {
+      "key": "banos",
+      "name": "Baños y sanitarios",
+      "intro": "Limpieza diaria, cal, sarro y malos olores en sanitarios.",
+      "tasks": [
+        { "need": "Limpiar el interior de inodoros y urinarios", "products": ["wc-6"] },
+        { "need": "Quitar cal y jabón de grifería, lavamanos y duchas", "products": ["netcal"] },
+        { "need": "Limpiar paredes, bañeras y suelos", "products": ["sanibril"] },
+        { "need": "Desinfectar y eliminar olores", "products": ["deosol"] }
+      ]
+    },
+    {
+      "key": "amas-de-llave",
+      "name": "Amas de llaves y habitaciones",
+      "intro": "Habitaciones listas: ambiente fresco, cristales sin velos y baño limpio.",
+      "tasks": [
+        {
+          "need": "Ambientar y desinfectar el aire",
+          "products": ["aquavert-fresh", "aquavert-air"]
+        },
+        { "need": "Limpiar cristales, espejos y azulejos", "products": ["misternet"] },
+        { "need": "Limpiar el baño de la habitación", "products": ["sanibril", "wc-6"] }
+      ]
+    },
+    {
+      "key": "lavanderia",
+      "name": "Lavandería",
+      "intro": "Lavado, suavizado y perfume de la ropa, en lavandería industrial o doméstica.",
+      "tasks": [
+        { "need": "Lavar y desengrasar ropa en lavandería industrial", "products": ["klisol"] },
+        { "need": "Suavizar y perfumar", "products": ["soft-plus", "acariz"] },
+        { "need": "Lavar con cápsulas", "products": ["floop-total"] }
+      ]
+    },
+    {
+      "key": "piscinas",
+      "name": "Piscinas",
+      "intro": "Agua clara y desinfectada en cinco pasos.",
+      "tasks": [
+        { "need": "1. Ajustar el pH entre 7,2 y 7,6", "products": ["ph-minus", "ph-plus"] },
+        {
+          "need": "2. Desinfectar el agua",
+          "products": ["procloro", "procloro-polvo", "procloro-tabletas"]
+        },
+        { "need": "3. Prevenir y tratar algas", "products": ["alganet", "algapol"] },
+        { "need": "4. Aclarar el agua turbia", "products": ["deflocar"] },
+        { "need": "5. Limpiar bordillos", "products": ["nuevo-solimp"] }
+      ]
+    },
+    {
+      "key": "suelos",
+      "name": "Suelos",
+      "intro": "Mantenimiento de suelos encerados, cristalizados y de mármol, y brillo del acero.",
+      "tasks": [
+        {
+          "need": "Fregar suelos encerados, cristalizados o de mármol",
+          "products": ["stel-conservacion"]
+        },
+        { "need": "Abrillantar acero inoxidable", "products": ["magic"] }
+      ]
+    },
+    {
+      "key": "multiusos",
+      "name": "Multiusos",
+      "intro": "Un producto para muchas superficies duras.",
+      "tasks": [
+        { "need": "Limpiar superficies duras, azulejos y suelos", "products": ["amon", "sanibril"] }
+      ]
+    },
+    {
+      "key": "higiene-personal",
+      "name": "Higiene personal",
+      "intro": "Lavado y desinfección de manos.",
+      "tasks": [
+        { "need": "Lavar manos y cuerpo", "products": ["vitasan", "derjabon"] },
+        { "need": "Desinfectar las manos", "products": ["vita-asepsol"] }
+      ]
+    }
+  ]
+}
