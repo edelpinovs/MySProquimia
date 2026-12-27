@@ -1,11 +1,71 @@
 {
   "meta": {
-    "title": "suchelproquimia",
-    "description": "Proyecto creado desde la plantilla profesional."
+    "title": "Suchel Proquimia",
+    "description": "Soluciones profesionales de limpieza e higiene: catálogo, asesoría y análisis."
   },
   "home": {
-    "heading": "suchelproquimia",
-    "intro": "Edita src/app/[lang]/page.tsx para empezar.",
-    "slugLabel": "Identificador del proyecto"
+    "heading": "Suchel Proquimia",
+    "intro": "Soluciones profesionales de limpieza e higiene para hoteles, cocinas, lavanderías, piscinas y más.",
+    "soon": "Próximamente",
+    "modules": {
+      "catalog": "Catálogo de productos y soluciones",
+      "assistant": "Asistente para elegir producto, dosis y plan de limpieza",
+      "stores": "Dónde comprar"
+    },
+    "panelLink": "Acceso al panel privado"
+  },
+  "login": {
+    "heading": "Panel privado",
+    "email": "Correo",
+    "password": "Contraseña",
+    "submit": "Entrar",
+    "error": "Correo o contraseña incorrectos.",
+    "notConfigured": "El acceso todavía no está configurado en el servidor (faltan PANEL_USERS y SESSION_SECRET).",
+    "back": "Volver al inicio"
+  },
+  "panel": {
+    "heading": "Analítica de ventas",
+    "sampleBanner": "Datos de ejemplo inventados. Para ver los reales, genera data/resumen.json con tools/exportar_agregados.py.",
+    "signedInAs": "Sesión de",
+    "logout": "Salir",
+    "year": "Año",
+    "allYears": "Todos los años",
+    "amount": "Importe",
+    "change": "Contra el año anterior",
+    "noPrevious": "Sin año anterior para comparar",
+    "customers": "Clientes con compras",
+    "lines": "Líneas de factura",
+    "units": "Unidades vendidas",
+    "yearlyTitle": "Importe por año",
+    "yearlyHint": "Toca un año para ver su detalle.",
+    "monthlyTitle": "Importe por mes",
+    "previousYear": "Año anterior",
+    "familiesTitle": "Familias",
+    "productsTitle": "Productos más vendidos",
+    "marketsTitle": "Mercados",
+    "zonesTitle": "Zonas",
+    "provincesTitle": "Provincias",
+    "others": "Otros",
+    "name": "Nombre",
+    "share": "Parte",
+    "month": "Mes",
+    "table": "Ver como tabla",
+    "noData": "No hay datos para este periodo.",
+    "generatedAt": "Datos generados el",
+    "amountNote": "Cómo se mide el importe",
+    "monthsShort": [
+      "ene",
+      "feb",
+      "mar",
+      "abr",
+      "may",
+      "jun",
+      "jul",
+      "ago",
+      "sep",
+      "oct",
+      "nov",
+      "dic"
+    ]
   }
 }

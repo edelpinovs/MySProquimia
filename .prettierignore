@@ -4,3 +4,7 @@ out
 coverage
 package-lock.json
 next-env.d.ts
+data/
+src/generated/
+.open-next
+.wrangler

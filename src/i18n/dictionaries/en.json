@@ -1,11 +1,71 @@
 {
   "meta": {
-    "title": "suchelproquimia",
-    "description": "Project created from the professional template."
+    "title": "Suchel Proquimia",
+    "description": "Professional cleaning and hygiene solutions: catalog, advice and analytics."
   },
   "home": {
-    "heading": "suchelproquimia",
-    "intro": "Edit src/app/[lang]/page.tsx to get started.",
-    "slugLabel": "Project identifier"
+    "heading": "Suchel Proquimia",
+    "intro": "Professional cleaning and hygiene solutions for hotels, kitchens, laundries, pools and more.",
+    "soon": "Coming soon",
+    "modules": {
+      "catalog": "Product and solution catalog",
+      "assistant": "Assistant to choose product, dosage and cleaning plan",
+      "stores": "Where to buy"
+    },
+    "panelLink": "Private panel access"
+  },
+  "login": {
+    "heading": "Private panel",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "error": "Wrong email or password.",
+    "notConfigured": "Access is not set up on the server yet (PANEL_USERS and SESSION_SECRET are missing).",
+    "back": "Back to home"
+  },
+  "panel": {
+    "heading": "Sales analytics",
+    "sampleBanner": "Made-up sample data. To see the real data, generate data/resumen.json with tools/exportar_agregados.py.",
+    "signedInAs": "Signed in as",
+    "logout": "Sign out",
+    "year": "Year",
+    "allYears": "All years",
+    "amount": "Amount",
+    "change": "Against the previous year",
+    "noPrevious": "No previous year to compare",
+    "customers": "Customers who bought",
+    "lines": "Invoice lines",
+    "units": "Units sold",
+    "yearlyTitle": "Amount per year",
+    "yearlyHint": "Tap a year to see its detail.",
+    "monthlyTitle": "Amount per month",
+    "previousYear": "Previous year",
+    "familiesTitle": "Families",
+    "productsTitle": "Best-selling products",
+    "marketsTitle": "Markets",
+    "zonesTitle": "Zones",
+    "provincesTitle": "Provinces",
+    "others": "Others",
+    "name": "Name",
+    "share": "Share",
+    "month": "Month",
+    "table": "View as table",
+    "noData": "No data for this period.",
+    "generatedAt": "Data generated on",
+    "amountNote": "How the amount is measured",
+    "monthsShort": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ]
   }
 }

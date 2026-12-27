@@ -2,7 +2,7 @@
   "name": "suchelproquimia",
   "version": "0.1.0",
   "private": true,
-  "description": "Proyecto creado desde la plantilla profesional.",
+  "description": "Plataforma web de Suchel Proquimia: analítica privada, catálogo, asistente y marketing.",
   "engines": {
     "node": ">=22.12"
   },
@@ -18,7 +18,19 @@
     "test:watch": "node tools/test.mjs --watch",
     "test:coverage": "node tools/test.mjs --coverage",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build",
-    "prepare": "husky"
+    "prepare": "husky",
+    "data:prepare": "node tools/prepare-data.mjs",
+    "data:ejemplo": "node tools/generate-sample.mjs",
+    "usuario": "node tools/usuario.mjs",
+    "predev": "node tools/prepare-data.mjs",
+    "prebuild": "node tools/prepare-data.mjs",
+    "prelint": "node tools/prepare-data.mjs",
+    "pretypecheck": "node tools/prepare-data.mjs",
+    "pretest": "node tools/prepare-data.mjs",
+    "pretest:coverage": "node tools/prepare-data.mjs",
+    "cf:build": "node tools/prepare-data.mjs && opennextjs-cloudflare build",
+    "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
+    "cf:deploy": "npm run cf:build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -28,6 +40,7 @@
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
+    "@opennextjs/cloudflare": "1.21.2",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
@@ -39,6 +52,7 @@
     "lint-staged": "17.7.1",
     "prettier": "3.10.3",
     "typescript": "5.9.3",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
   }
 }

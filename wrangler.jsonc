@@ -1,0 +1,13 @@
+{
+  // Despliegue en Cloudflare Workers (plan gratis). Ver docs/DESPLIEGUE.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "suchelproquimia",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  // Secretos (no van aquí): PANEL_USERS y SESSION_SECRET con `npx wrangler secret put`.
+}

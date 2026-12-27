@@ -23,3 +23,14 @@ Thumbs.db
 .claude/settings.local.json
 __pycache__/
 npm-debug.log*
+
+# Datos reales del panel: se generan en tu PC y NUNCA se suben
+data/resumen.json
+data/*.db
+*.db
+src/generated/
+
+# Cloudflare
+.open-next/
+.wrangler/
+.dev.vars
