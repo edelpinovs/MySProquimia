@@ -14,10 +14,17 @@
     "moduleField": "Módulo",
     "priorityField": "MoSCoW"
   },
-  "prefixes": { "module": "módulo:", "priority": "prioridad:" },
+  "prefixes": {
+    "module": "módulo:",
+    "priority": "prioridad:"
+  },
   "blockedLabel": "bloqueado",
   "labels": [
-    { "name": "tipo:épica", "color": "3E4B9E", "description": "Agrupa varias historias" },
+    {
+      "name": "tipo:épica",
+      "color": "3E4B9E",
+      "description": "Agrupa varias historias"
+    },
     {
       "name": "tipo:historia",
       "color": "1D76DB",
@@ -28,11 +35,31 @@
       "color": "5319E7",
       "description": "Trabajo técnico, de infraestructura o investigación"
     },
-    { "name": "tipo:defecto", "color": "D73A4A", "description": "Comportamiento incorrecto" },
-    { "name": "tipo:documentación", "color": "0075CA", "description": "Documentación o guías" },
-    { "name": "prioridad:must", "color": "B60205", "description": "MoSCoW: imprescindible" },
-    { "name": "prioridad:should", "color": "FBCA04", "description": "MoSCoW: importante" },
-    { "name": "prioridad:could", "color": "C2E0C6", "description": "MoSCoW: deseable" },
+    {
+      "name": "tipo:defecto",
+      "color": "D73A4A",
+      "description": "Comportamiento incorrecto"
+    },
+    {
+      "name": "tipo:documentación",
+      "color": "0075CA",
+      "description": "Documentación o guías"
+    },
+    {
+      "name": "prioridad:must",
+      "color": "B60205",
+      "description": "MoSCoW: imprescindible"
+    },
+    {
+      "name": "prioridad:should",
+      "color": "FBCA04",
+      "description": "MoSCoW: importante"
+    },
+    {
+      "name": "prioridad:could",
+      "color": "C2E0C6",
+      "description": "MoSCoW: deseable"
+    },
     {
       "name": "severidad:crítica",
       "color": "B60205",
@@ -43,18 +70,50 @@
       "color": "D93F0B",
       "description": "Falla importante con alternativa"
     },
-    { "name": "severidad:menor", "color": "FEF2C0", "description": "Detalle sin impacto grave" },
+    {
+      "name": "severidad:menor",
+      "color": "FEF2C0",
+      "description": "Detalle sin impacto grave"
+    },
     {
       "name": "módulo:plataforma",
       "color": "BFD4F2",
       "description": "Base técnica, CI, despliegue"
     },
-    { "name": "bloqueado", "color": "000000", "description": "No puede avanzar" },
+    {
+      "name": "módulo:analítica",
+      "color": "BFD4F2",
+      "description": "Panel privado de ventas y export de resúmenes"
+    },
+    {
+      "name": "módulo:catálogo",
+      "color": "BFD4F2",
+      "description": "Catálogo público de productos, soluciones y dónde comprar"
+    },
+    {
+      "name": "módulo:asistente",
+      "color": "BFD4F2",
+      "description": "Asistente de soluciones de limpieza"
+    },
+    {
+      "name": "módulo:marketing",
+      "color": "BFD4F2",
+      "description": "Propuestas de publicaciones y campañas"
+    },
+    {
+      "name": "bloqueado",
+      "color": "000000",
+      "description": "No puede avanzar"
+    },
     {
       "name": "dependencia-externa",
       "color": "E99695",
       "description": "Espera algo fuera del equipo"
     },
-    { "name": "dependencias", "color": "0366D6", "description": "Actualizaciones de Dependabot" }
+    {
+      "name": "dependencias",
+      "color": "0366D6",
+      "description": "Actualizaciones de Dependabot"
+    }
   ]
 }

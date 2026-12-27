@@ -25,4 +25,4 @@ body:
     id: modulo
     attributes:
       label: Módulo
-      description: Uno de los módulos de tools/github/labels.json (por ejemplo, plataforma).
+      description: "Uno de: plataforma, analítica, catálogo, asistente, marketing (ver tools/github/labels.json)."

@@ -8,5 +8,13 @@ export default defineConfig([
   ...nextTs,
   // Va al final: apaga las reglas de estilo que ya resuelve Prettier.
   prettier,
-  globalIgnores([".next/**", "out/**", "coverage/**", "next-env.d.ts"]),
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "coverage/**",
+    "next-env.d.ts",
+    "src/generated/**",
+    ".open-next/**",
+    ".wrangler/**",
+  ]),
 ]);

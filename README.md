@@ -1,45 +1,39 @@
-# MyProfessionalTemplate
+# Suchel Proquimia
 
-Plantilla profesional: Next.js + TypeScript con lint, formato, pruebas, CI y Conventional Commits listos desde el primer commit. **Bilingüe:** cada proyecto nace en español o en inglés según el cliente y el mercado.
+Plataforma web de Suchel Proquimia. **Fase 1:** sitio base y panel privado de analítica de ventas, con login para pocos usuarios. Siguen el catálogo público, el asistente de soluciones de limpieza y el módulo de marketing.
 
-<!-- template:start -->
+| Parte                                | Quién la ve                    | Estado |
+| ------------------------------------ | ------------------------------ | ------ |
+| Inicio                               | Público                        | Fase 1 |
+| Panel de analítica (`/es/panel`)     | Solo usuarios de `PANEL_USERS` | Fase 1 |
+| Catálogo, soluciones y dónde comprar | Público                        | Fase 2 |
+| Asistente de limpieza                | Público                        | Fase 3 |
+| Marketing (propuestas)               | Privado                        | Fase 4 |
 
-## Crear un proyecto desde la plantilla
+## Usar el panel en tu PC
 
-1. En GitHub: **Use this template → Create a new repository**.
-2. Clona el repo nuevo e instala: `npm install`.
-3. Elige idioma y nombre:
+```powershell
+npm install
+python tools/exportar_agregados.py C:\projects\sp\SuchelProquimia_v2.db   # crea data/resumen.json
+npm run usuario -- tu-correo@ejemplo.com                                     # crea tu usuario
+```
 
-   ```bash
-   npm run init -- --lang es --name mi-proyecto                 # todo en español, app en es y en
-   npm run init -- --lang en --name my-project                  # everything in English, app in en and es
-   npm run init -- --lang en --locales en --name my-project     # app only in English
-   ```
+Crea `.env.local` con las dos variables (ver `.env.example`) y corre `npm run dev`. Abre http://localhost:3000/es/login.
 
-   | Opción      | Qué hace                                                                                                                                                   |
-   | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | `--lang`    | Idioma del proyecto: README, guías, plantillas de issue y PR, etiquetas, tablero y descripción de los commits. También es el idioma por defecto de la app. |
-   | `--locales` | Idiomas de la app (por defecto `es,en`). El primero es `--lang`.                                                                                           |
-   | `--name`    | Nombre del paquete y título de la app.                                                                                                                     |
+Sin `data/resumen.json` el panel muestra **datos de ejemplo inventados**, con un aviso. Cómo se generan y qué contienen los datos: [docs/DATOS.md](docs/DATOS.md). Publicarlo en Vercel o Cloudflare: [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
 
-   El script deja solo el idioma elegido, borra la carpeta `i18n/` y se borra a sí mismo. Después: `npm run check`, el primer commit (`chore: inicia el proyecto`) y los [primeros pasos](#primeros-pasos).
+## Configurar el repo
 
-<!-- template:end -->
-
-## Primeros pasos
-
-1. `npm install`, luego `npm run dev`.
-2. Ajusta los módulos en `tools/github/labels.json` (etiquetas `módulo:...`).
-3. Configura el repo en GitHub (etiquetas, fusión solo con _squash_, borrar ramas al fusionar):
+1. Ajusta los módulos en `tools/github/labels.json` (etiquetas `módulo:...`).
+2. Configura el repo en GitHub (etiquetas, fusión solo con _squash_, borrar ramas al fusionar):
    ```bash
    python tools/github/configure_repo.py          # muestra qué cambiaría
    python tools/github/configure_repo.py --apply
    ```
-4. Crea el tablero kanban (una vez: `gh auth refresh -s project`):
+3. Crea el tablero kanban (una vez: `gh auth refresh -s project`):
    ```bash
    python tools/github/board.py --apply
    ```
-5. Si se despliega en Vercel, importa el repo y copia las variables de `.env.example` en la configuración del proyecto.
 
 > Proteger la rama `main` (exigir PR y CI en verde) solo está disponible en repos públicos o con GitHub Pro. Si aplica, actívalo en **Settings → Rules → Rulesets** y marca como obligatorios los checks de la CI.
 
@@ -68,9 +62,11 @@ Requiere Node 24 (ver `.nvmrc`; funciona desde 22.12), Python 3 y [GitHub CLI](h
 src/app/[lang]/   Páginas, con el idioma como primer segmento de la URL
 src/app/api/      Rutas de API (incluye GET /api/health para monitoreo)
 src/i18n/         Idiomas de la app, detección del idioma y diccionarios
-src/lib/          Lógica reutilizable, con sus pruebas *.test.ts al lado
+src/lib/          Lógica reutilizable, con sus pruebas *.test.ts al lado (analytics/, auth/)
+src/server/       Código que solo corre en el servidor (sesión)
+data/             ejemplo.json (inventado, versionado); resumen.json (real, ignorado por git)
 src/proxy.ts      Redirige / al idioma del navegador
-tools/github/     Scripts de configuración del repo y del tablero
+tools/            exportar_agregados.py, usuario.mjs, datos de ejemplo y scripts de GitHub
 docs/             Decisiones y ADR
 .github/          CI, Dependabot, plantillas de issue y PR, CODEOWNERS
 ```
