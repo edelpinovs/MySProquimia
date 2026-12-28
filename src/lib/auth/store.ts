@@ -1,8 +1,8 @@
 // Where panel users live when they are managed from the admin page.
 // Vercel environment variables cannot change at run time, so users go to a
-// small key-value store: Upstash Redis (free plan, connected from Vercel's
-// Storage tab). It is reached over its REST API with fetch, so no extra
-// package is needed and it also works on Cloudflare Workers.
+// database: Supabase (Postgres, free plan) is the main one; Upstash Redis is
+// kept as an alternative. Both are reached over their REST APIs with fetch,
+// so no extra package is needed and it also works on Cloudflare Workers.
 
 export type Role = "admin" | "user";
 
@@ -134,14 +134,112 @@ export function upstashStore(
   };
 }
 
+/**
+ * Supabase through PostgREST, with the server-only secret key (service_role or
+ * sb_secret_...). Tables come from supabase/migrations: panel_users, app_settings.
+ */
+export function supabaseStore(url: string, secretKey: string, fetchImpl: Fetch = fetch): UserStore {
+  const base = `${url.replace(/\/+$/, "")}/rest/v1`;
+  // New "sb_secret_" keys go only in the apikey header; legacy JWT keys also as Bearer.
+  const auth: Record<string, string> = secretKey.startsWith("sb_")
+    ? { apikey: secretKey }
+    : { apikey: secretKey, Authorization: `Bearer ${secretKey}` };
+
+  async function call(
+    path: string,
+    init: { method?: string; body?: unknown; prefer?: string } = {},
+  ) {
+    const response = await fetchImpl(`${base}/${path}`, {
+      method: init.method ?? "GET",
+      headers: {
+        ...auth,
+        "Content-Type": "application/json",
+        ...(init.prefer ? { Prefer: init.prefer } : {}),
+      },
+      ...(init.body === undefined ? {} : { body: JSON.stringify(init.body) }),
+      cache: "no-store",
+    });
+    const text = await response.text();
+    if (!response.ok) {
+      let message = String(response.status);
+      try {
+        message = (JSON.parse(text) as { message?: string }).message ?? message;
+      } catch {
+        // Keep the status code.
+      }
+      throw new Error(`User store error: ${message}`);
+    }
+    return text ? (JSON.parse(text) as unknown) : null;
+  }
+
+  const columns = "select=email,salt,hash,role,created_at";
+  const toUser = (row: unknown): StoredUser | null => {
+    const r = row as { created_at?: unknown } & Record<string, unknown>;
+    return parseStoredUser(JSON.stringify({ ...r, createdAt: r.created_at }));
+  };
+  const eq = (value: string) => `eq.${encodeURIComponent(value)}`;
+
+  async function insertIfMissing(key: string, value: string): Promise<boolean> {
+    const rows = (await call("app_settings?on_conflict=key", {
+      method: "POST",
+      body: { key, value },
+      prefer: "resolution=ignore-duplicates,return=representation",
+    })) as unknown[] | null;
+    return (rows?.length ?? 0) > 0;
+  }
+
+  return {
+    async list() {
+      const rows = (await call(`panel_users?${columns}&order=email`)) as unknown[];
+      return rows.flatMap((row) => toUser(row) ?? []);
+    },
+    async get(email) {
+      const rows = (await call(`panel_users?${columns}&email=${eq(email)}`)) as unknown[];
+      return rows[0] === undefined ? null : toUser(rows[0]);
+    },
+    async put(user) {
+      await call("panel_users?on_conflict=email", {
+        method: "POST",
+        body: {
+          email: user.email,
+          salt: user.salt,
+          hash: user.hash,
+          role: user.role,
+          ...(user.createdAt ? { created_at: user.createdAt } : {}),
+        },
+        prefer: "resolution=merge-duplicates,return=minimal",
+      });
+    },
+    async remove(email) {
+      await call(`panel_users?email=${eq(email)}`, { method: "DELETE", prefer: "return=minimal" });
+    },
+    claimSetup: () => insertIfMissing(SETUP, new Date().toISOString()),
+    async setupDone() {
+      const rows = (await call(`app_settings?select=key&key=${eq(SETUP)}`)) as unknown[];
+      return rows.length > 0;
+    },
+    async secret(make) {
+      await insertIfMissing(SECRET, make());
+      const rows = (await call(`app_settings?select=value&key=${eq(SECRET)}`)) as {
+        value: string;
+      }[];
+      return String(rows[0]?.value ?? "");
+    },
+  };
+}
+
 let devStore: UserStore | null = null;
 
 /**
- * Picks the store from the server settings. Vercel's Upstash integration sets
- * KV_REST_API_URL/KV_REST_API_TOKEN (or UPSTASH_REDIS_REST_URL/TOKEN).
- * Returns null when none is connected: then only PANEL_USERS works.
+ * Picks the store from the server settings, in this order:
+ * Supabase (SUPABASE_URL + SUPABASE_SECRET_KEY or SUPABASE_SERVICE_ROLE_KEY),
+ * Upstash (KV_REST_API_URL/KV_REST_API_TOKEN or UPSTASH_REDIS_REST_URL/TOKEN),
+ * memory for local tests. Returns null when none is connected: then only PANEL_USERS works.
  */
 export function storeFromEnv(env: Record<string, string | undefined>): UserStore | null {
+  const supabaseUrl = env.SUPABASE_URL ?? env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = env.SUPABASE_SECRET_KEY ?? env.SUPABASE_SERVICE_ROLE_KEY;
+  if (supabaseUrl && supabaseKey) return supabaseStore(supabaseUrl, supabaseKey);
   const url = env.KV_REST_API_URL ?? env.UPSTASH_REDIS_REST_URL;
   const token = env.KV_REST_API_TOKEN ?? env.UPSTASH_REDIS_REST_TOKEN;
   if (url && token) return upstashStore(url, token);
