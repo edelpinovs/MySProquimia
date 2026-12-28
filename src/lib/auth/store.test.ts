@@ -3,6 +3,7 @@ import {
   memoryStore,
   parseStoredUser,
   storeFromEnv,
+  supabaseStore,
   upstashStore,
   type StoredUser,
   type UserStore,
@@ -67,6 +68,49 @@ function fakeUpstash() {
   return { fetchImpl, calls };
 }
 
+/** A tiny fake of Supabase's PostgREST API for the two panel tables. */
+function fakeSupabase() {
+  const tables: Record<string, Map<string, Record<string, unknown>>> = {
+    panel_users: new Map(),
+    app_settings: new Map(),
+  };
+  const calls: { url: string; method: string; headers: Record<string, string> }[] = [];
+  const fetchImpl = async (url: string, init: RequestInit) => {
+    const method = init.method ?? "GET";
+    const headers = init.headers as Record<string, string>;
+    calls.push({ url, method, headers });
+    const u = new URL(url);
+    const table = u.pathname.split("/").pop() ?? "";
+    const rows = tables[table];
+    if (!rows)
+      return new Response(JSON.stringify({ message: "relation does not exist" }), { status: 404 });
+    const pk = table === "panel_users" ? "email" : "key";
+    const filter = u.searchParams.get(pk)?.replace(/^eq\./, "");
+    const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+    if (method === "GET") {
+      const all = [...rows.values()].filter((r) => filter === undefined || r[pk] === filter);
+      return json(all);
+    }
+    if (method === "DELETE") {
+      if (filter) rows.delete(filter);
+      return new Response(null, { status: 204 });
+    }
+    const body = JSON.parse(String(init.body)) as Record<string, unknown>;
+    const id = String(body[pk]);
+    const prefer = headers.Prefer ?? "";
+    if (rows.has(id) && prefer.includes("ignore-duplicates")) return json([], 201);
+    rows.set(id, {
+      ...rows.get(id),
+      ...body,
+      created_at: body.created_at ?? "2026-12-28T00:00:00Z",
+    });
+    return prefer.includes("return=representation")
+      ? json([rows.get(id)], 201)
+      : new Response("", { status: 201 });
+  };
+  return { fetchImpl, calls };
+}
+
 async function behavesLikeAStore(store: UserStore) {
   expect(await store.list()).toEqual([]);
   await store.put(ana);
@@ -105,6 +149,43 @@ describe("user stores", () => {
     });
   });
 
+  it("Supabase store uses PostgREST with the secret key", async () => {
+    const fake = fakeSupabase();
+    await behavesLikeAStore(
+      supabaseStore("https://abc.supabase.co/", "eyJ.legacy", fake.fetchImpl),
+    );
+    expect(fake.calls[0]?.url).toBe(
+      "https://abc.supabase.co/rest/v1/panel_users?select=email,salt,hash,role,created_at&order=email",
+    );
+    expect(fake.calls[0]?.headers).toMatchObject({
+      apikey: "eyJ.legacy",
+      Authorization: "Bearer eyJ.legacy",
+    });
+  });
+
+  it("Supabase store sends new secret keys only as apikey", async () => {
+    const fake = fakeSupabase();
+    await supabaseStore("https://abc.supabase.co", "sb_secret_x", fake.fetchImpl).list();
+    expect(fake.calls[0]?.headers.apikey).toBe("sb_secret_x");
+    expect(fake.calls[0]?.headers.Authorization).toBeUndefined();
+  });
+
+  it("Supabase store keeps a user's creation date and throws on errors", async () => {
+    const fake = fakeSupabase();
+    const store = supabaseStore("https://abc.supabase.co", "k", fake.fetchImpl);
+    await store.put({ ...ana, createdAt: "" });
+    expect((await store.get(ana.email))?.createdAt).toBe("2026-12-28T00:00:00Z");
+    const missingTable = async () =>
+      new Response(JSON.stringify({ message: 'relation "panel_users" does not exist' }), {
+        status: 404,
+      });
+    await expect(supabaseStore("https://x", "k", missingTable).list()).rejects.toThrow(
+      /does not exist/,
+    );
+    const plain = async () => new Response("bad gateway", { status: 502 });
+    await expect(supabaseStore("https://x", "k", plain).setupDone()).rejects.toThrow(/502/);
+  });
+
   it("Upstash store throws on API errors", async () => {
     const failing = async () =>
       new Response(JSON.stringify({ error: "WRONGPASS" }), { status: 401 });
@@ -136,6 +217,23 @@ describe("parseStoredUser", () => {
 });
 
 describe("storeFromEnv", () => {
+  it("prefers Supabase, then Upstash", () => {
+    const both = {
+      SUPABASE_URL: "https://abc.supabase.co",
+      SUPABASE_SECRET_KEY: "sb_secret_x",
+      KV_REST_API_URL: "https://a",
+      KV_REST_API_TOKEN: "t",
+    };
+    expect(storeFromEnv(both)).not.toBeNull();
+    expect(
+      storeFromEnv({
+        NEXT_PUBLIC_SUPABASE_URL: "https://abc.supabase.co",
+        SUPABASE_SERVICE_ROLE_KEY: "k",
+      }),
+    ).not.toBeNull();
+    expect(storeFromEnv({ SUPABASE_URL: "https://abc.supabase.co" })).toBeNull();
+  });
+
   it("uses the Vercel KV or Upstash variables", () => {
     expect(storeFromEnv({ KV_REST_API_URL: "https://a", KV_REST_API_TOKEN: "t" })).not.toBeNull();
     expect(
