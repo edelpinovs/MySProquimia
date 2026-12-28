@@ -16,7 +16,9 @@ Hay dos opciones: **Vercel** o **Cloudflare Workers**. En las dos, el despliegue
    ```powershell
    npx vercel@latest env add PANEL_USERS production
    npx vercel@latest env add SESSION_SECRET production
+   npx vercel@latest env add ADMIN_EMAIL production
    ```
+   `ADMIN_EMAIL` lleva el correo del administrador (o varios, separados con `;`). Ese correo también tiene que estar en `PANEL_USERS`, porque entra con su contraseña como cualquier usuario.
 
 ### Cada vez que publiques
 
@@ -27,7 +29,7 @@ npm run vercel:deploy
 
 `vercel:deploy` construye en tu PC (`vercel build`, que usa tu `data/resumen.json`) y sube solo el resultado ya construido (`--prebuilt`). El código fuente y `data/resumen.json` no se suben como archivos: el resumen viaja dentro del código del servidor y no queda en los archivos públicos.
 
-Si cambias `PANEL_USERS` o `SESSION_SECRET`, vuelve a correr `npm run vercel:deploy` para que tome los valores nuevos.
+Si cambias `PANEL_USERS`, `SESSION_SECRET` o `ADMIN_EMAIL`, vuelve a correr `npm run vercel:deploy` para que tome los valores nuevos.
 
 ## Cloudflare Workers
 
@@ -41,6 +43,7 @@ Con [OpenNext](https://opennext.js.org/cloudflare), en el plan gratis (100,000 p
    ```powershell
    npx wrangler secret put PANEL_USERS
    npx wrangler secret put SESSION_SECRET
+   npx wrangler secret put ADMIN_EMAIL
    ```
    `PANEL_USERS` lleva las líneas de `npm run usuario`, separadas con `;`.
 
@@ -60,6 +63,13 @@ Para probar antes en tu PC con el mismo motor de Cloudflare: crea `.dev.vars` co
 - **Agregar:** `npm run usuario -- correo@ejemplo.com`, suma la línea a `PANEL_USERS` (separadas con `;`), vuelve a guardar la variable y vuelve a publicar.
 - **Quitar:** borra su línea, guarda la variable y vuelve a publicar. Su sesión deja de valer en ese momento.
 - Las sesiones duran 12 horas.
+
+## Administrador
+
+- Quien esté en `ADMIN_EMAIL` ve el enlace **Administración** en el panel (`/es/panel/admin`): la lista de usuarios con su rol, la duración de la sesión y si el panel usa datos reales o de ejemplo. Nunca muestra contraseñas ni sus hashes.
+- Los demás usuarios ven la analítica igual que antes; si abren `/es/panel/admin` reciben un 404.
+- El correo del administrador no va en el repositorio, que es público: solo en la variable del servidor.
+- La lista es de solo lectura. Para agregar o quitar usuarios se sigue cambiando `PANEL_USERS` y publicando de nuevo.
 
 ## Pendiente de mejorar
 

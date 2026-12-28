@@ -131,6 +131,26 @@
       "oct",
       "nov",
       "dic"
-    ]
+    ],
+    "adminLink": "Administración"
+  },
+  "admin": {
+    "heading": "Administración",
+    "intro": "Solo la ve quien está en ADMIN_EMAIL.",
+    "back": "Volver al panel",
+    "usersTitle": "Usuarios del panel",
+    "email": "Correo",
+    "role": "Rol",
+    "roleAdmin": "Administrador",
+    "roleUser": "Usuario",
+    "you": "tú",
+    "howToChange": "Para agregar o quitar usuarios, cambia PANEL_USERS (y ADMIN_EMAIL para administradores) en el servidor y vuelve a publicar. Los pasos están en docs/DESPLIEGUE.md.",
+    "settingsTitle": "Configuración",
+    "sessionLength": "Duración de la sesión",
+    "hours": "horas",
+    "dataSource": "Datos del panel",
+    "dataSample": "De ejemplo (inventados)",
+    "dataReal": "Reales (resumen generado en la PC)",
+    "dataDate": "Generados el"
   }
 }

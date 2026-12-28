@@ -4,6 +4,7 @@
 //
 // PANEL_USERS = "user1@mail.com:<salt>:<hash>;user2@mail.com:<salt>:<hash>"
 // Each line is made by `npm run usuario -- <email>` (PBKDF2-SHA256).
+// ADMIN_EMAIL = "user1@mail.com" marks who sees the admin page.
 
 export const SESSION_COOKIE = "sp_session";
 export const SESSION_TTL_SECONDS = 12 * 60 * 60;
@@ -135,10 +136,29 @@ export async function verifySessionToken(
   return users.some((u) => u.email === email) ? email : null;
 }
 
+/**
+ * Reads ADMIN_EMAIL: one or more emails separated by ";" or ",". Only emails
+ * that also have a login in PANEL_USERS count, so an admin always signs in the usual way.
+ */
+export function parseAdmins(value: string | undefined, users: PanelUser[]): string[] {
+  if (!value) return [];
+  const known = new Set(users.map((u) => u.email));
+  const admins = value
+    .split(/[;,\n]/)
+    .map(normalizeEmail)
+    .filter((email) => email.includes("@") && known.has(email));
+  return [...new Set(admins)];
+}
+
+export function isAdmin(email: string | null, admins: string[]): boolean {
+  return email !== null && admins.includes(normalizeEmail(email));
+}
+
 /** Server settings for the panel. Missing values keep the panel locked. */
 export function readAuthConfig(env: Record<string, string | undefined>) {
   const users = parseUsers(env.PANEL_USERS);
   const secret = env.SESSION_SECRET;
   const ready = users.length > 0 && Boolean(secret && secret.length >= 32);
-  return { users, secret, ready };
+  const admins = parseAdmins(env.ADMIN_EMAIL, users);
+  return { users, secret, ready, admins };
 }

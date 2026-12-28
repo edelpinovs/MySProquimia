@@ -131,6 +131,26 @@
       "Oct",
       "Nov",
       "Dec"
-    ]
+    ],
+    "adminLink": "Administration"
+  },
+  "admin": {
+    "heading": "Administration",
+    "intro": "Only accounts in ADMIN_EMAIL can see it.",
+    "back": "Back to the panel",
+    "usersTitle": "Panel users",
+    "email": "Email",
+    "role": "Role",
+    "roleAdmin": "Administrator",
+    "roleUser": "User",
+    "you": "you",
+    "howToChange": "To add or remove users, change PANEL_USERS (and ADMIN_EMAIL for administrators) on the server and publish again. The steps are in docs/DESPLIEGUE.md.",
+    "settingsTitle": "Settings",
+    "sessionLength": "Session length",
+    "hours": "hours",
+    "dataSource": "Panel data",
+    "dataSample": "Sample (made up)",
+    "dataReal": "Real (summary generated on the PC)",
+    "dataDate": "Generated on"
   }
 }
