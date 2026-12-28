@@ -85,8 +85,24 @@
     "password": "Contraseña",
     "submit": "Entrar",
     "error": "Correo o contraseña incorrectos.",
-    "notConfigured": "El acceso todavía no está configurado en el servidor (faltan PANEL_USERS y SESSION_SECRET).",
-    "back": "Volver al inicio"
+    "notConfigured": "El acceso todavía no está configurado. Revisa los pasos de docs/DESPLIEGUE.md.",
+    "back": "Volver al inicio",
+    "setupOpen": "Primer acceso pendiente para el administrador.",
+    "setupLink": "Crear mi contraseña"
+  },
+  "setup": {
+    "heading": "Primer acceso",
+    "intro": "Crea la contraseña del administrador. Usa el correo de ADMIN_EMAIL y el código que pusiste en SETUP_CODE en Vercel. Solo funciona una vez.",
+    "email": "Correo del administrador",
+    "code": "Código de primer acceso (SETUP_CODE)",
+    "password": "Nueva contraseña (mínimo 12 caracteres)",
+    "repeat": "Repite la contraseña",
+    "submit": "Crear y entrar",
+    "errorCredentials": "El correo o el código no coinciden con lo configurado en el servidor.",
+    "errorShort": "La contraseña debe tener al menos 12 caracteres.",
+    "errorMismatch": "Las contraseñas no coinciden.",
+    "closed": "El primer acceso no está disponible: ya se usó o falta configurarlo en el servidor.",
+    "toLogin": "Ir al acceso"
   },
   "panel": {
     "heading": "Analítica de ventas",
@@ -136,21 +152,48 @@
   },
   "admin": {
     "heading": "Administración",
-    "intro": "Solo la ve quien está en ADMIN_EMAIL.",
+    "intro": "Usuarios del panel: altas, bajas y cambio de contraseña.",
     "back": "Volver al panel",
     "usersTitle": "Usuarios del panel",
     "email": "Correo",
     "role": "Rol",
+    "actions": "Acciones",
     "roleAdmin": "Administrador",
     "roleUser": "Usuario",
     "you": "tú",
-    "howToChange": "Para agregar o quitar usuarios, cambia PANEL_USERS (y ADMIN_EMAIL para administradores) en el servidor y vuelve a publicar. Los pasos están en docs/DESPLIEGUE.md.",
+    "owner": "principal",
+    "fromEnv": "en PANEL_USERS",
+    "newPassword": "Nueva contraseña",
+    "changePassword": "Cambiar contraseña",
+    "delete": "Eliminar",
+    "addTitle": "Agregar usuario",
+    "tempPassword": "Contraseña inicial (mínimo 12 caracteres)",
+    "add": "Agregar",
+    "addHint": "Comparte la contraseña inicial con la persona por un canal privado. Puedes cambiarla aquí cuando quieras.",
+    "noStore": "Para agregar o quitar usuarios desde aquí, conecta Upstash Redis en Vercel (pasos en docs/DESPLIEGUE.md).",
+    "storeError": "No se pudo leer el almacenamiento de usuarios. Revisa la conexión de Upstash en Vercel.",
     "settingsTitle": "Configuración",
     "sessionLength": "Duración de la sesión",
     "hours": "horas",
     "dataSource": "Datos del panel",
     "dataSample": "De ejemplo (inventados)",
     "dataReal": "Reales (resumen generado en la PC)",
-    "dataDate": "Generados el"
+    "dataDate": "Generados el",
+    "ok": {
+      "welcome": "Listo, ya eres administrador. Desde aquí puedes agregar usuarios.",
+      "added": "Usuario agregado.",
+      "deleted": "Usuario eliminado.",
+      "password": "Contraseña cambiada."
+    },
+    "errors": {
+      "store": "El almacenamiento de usuarios no está conectado.",
+      "email": "Ese correo no es válido.",
+      "exists": "Ya hay un usuario con ese correo.",
+      "short": "La contraseña debe tener al menos 12 caracteres.",
+      "self": "No puedes eliminar tu propia cuenta.",
+      "owner": "El administrador principal (ADMIN_EMAIL) no se puede eliminar desde aquí.",
+      "env": "Ese usuario está en PANEL_USERS; quítalo de esa variable en Vercel.",
+      "missing": "Ese usuario ya no existe."
+    }
   }
 }

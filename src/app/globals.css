@@ -547,3 +547,33 @@ td {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Admin page forms. */
+
+.inline-form {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0.5rem 0.4rem 0;
+}
+
+.inline-form input {
+  width: 11rem;
+}
+
+.admin-form {
+  max-width: 24rem;
+}
+
+select {
+  font: inherit;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+button.danger {
+  color: var(--error);
+}
