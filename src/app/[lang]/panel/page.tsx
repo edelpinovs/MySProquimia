@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -11,7 +12,7 @@ import {
 } from "@/lib/analytics/compute";
 import { loadAnalytics } from "@/lib/analytics/load";
 import type { BreakdownKey } from "@/lib/analytics/types";
-import { getSessionEmail } from "@/server/auth";
+import { getSession } from "@/server/auth";
 import { logout } from "../login/actions";
 import { MonthLines, RankList, YearBars } from "./charts";
 
@@ -20,8 +21,9 @@ export const dynamic = "force-dynamic";
 export default async function PanelPage({ params, searchParams }: PageProps<"/[lang]/panel">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const email = await getSessionEmail();
-  if (!email) redirect(`/${lang}/login`);
+  const session = await getSession();
+  if (!session) redirect(`/${lang}/login`);
+  const { email } = session;
 
   const { panel: t } = await getDictionary(lang);
   const data = loadAnalytics();
@@ -50,6 +52,11 @@ export default async function PanelPage({ params, searchParams }: PageProps<"/[l
         <h1>{t.heading}</h1>
         <form action={logout}>
           <input type="hidden" name="lang" value={lang} />
+          {session.admin && (
+            <>
+              <Link href={`/${lang}/panel/admin`}>{t.adminLink}</Link>{" "}
+            </>
+          )}
           <span className="muted">
             {t.signedInAs} {email}
           </span>{" "}
