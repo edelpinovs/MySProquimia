@@ -85,8 +85,24 @@
     "password": "Password",
     "submit": "Sign in",
     "error": "Wrong email or password.",
-    "notConfigured": "Access is not set up on the server yet (PANEL_USERS and SESSION_SECRET are missing).",
-    "back": "Back to home"
+    "notConfigured": "Access is not set up yet. See the steps in docs/DESPLIEGUE.md.",
+    "back": "Back to home",
+    "setupOpen": "The administrator's first access is pending.",
+    "setupLink": "Create my password"
+  },
+  "setup": {
+    "heading": "First access",
+    "intro": "Create the administrator's password. Use the ADMIN_EMAIL address and the code you set as SETUP_CODE in Vercel. It works only once.",
+    "email": "Administrator email",
+    "code": "First-access code (SETUP_CODE)",
+    "password": "New password (at least 12 characters)",
+    "repeat": "Repeat the password",
+    "submit": "Create and sign in",
+    "errorCredentials": "The email or the code does not match the server settings.",
+    "errorShort": "The password must have at least 12 characters.",
+    "errorMismatch": "The passwords do not match.",
+    "closed": "First access is not available: it was already used or is not set up on the server.",
+    "toLogin": "Go to sign in"
   },
   "panel": {
     "heading": "Sales analytics",
@@ -136,21 +152,48 @@
   },
   "admin": {
     "heading": "Administration",
-    "intro": "Only accounts in ADMIN_EMAIL can see it.",
+    "intro": "Panel users: add, remove and change passwords.",
     "back": "Back to the panel",
     "usersTitle": "Panel users",
     "email": "Email",
     "role": "Role",
+    "actions": "Actions",
     "roleAdmin": "Administrator",
     "roleUser": "User",
     "you": "you",
-    "howToChange": "To add or remove users, change PANEL_USERS (and ADMIN_EMAIL for administrators) on the server and publish again. The steps are in docs/DESPLIEGUE.md.",
+    "owner": "owner",
+    "fromEnv": "in PANEL_USERS",
+    "newPassword": "New password",
+    "changePassword": "Change password",
+    "delete": "Delete",
+    "addTitle": "Add user",
+    "tempPassword": "Initial password (at least 12 characters)",
+    "add": "Add",
+    "addHint": "Share the initial password with the person over a private channel. You can change it here at any time.",
+    "noStore": "To add or remove users here, connect Upstash Redis in Vercel (steps in docs/DESPLIEGUE.md).",
+    "storeError": "The user store could not be read. Check the Upstash connection in Vercel.",
     "settingsTitle": "Settings",
     "sessionLength": "Session length",
     "hours": "hours",
     "dataSource": "Panel data",
     "dataSample": "Sample (made up)",
     "dataReal": "Real (summary generated on the PC)",
-    "dataDate": "Generated on"
+    "dataDate": "Generated on",
+    "ok": {
+      "welcome": "Done, you are now an administrator. You can add users from here.",
+      "added": "User added.",
+      "deleted": "User deleted.",
+      "password": "Password changed."
+    },
+    "errors": {
+      "store": "The user store is not connected.",
+      "email": "That email is not valid.",
+      "exists": "There is already a user with that email.",
+      "short": "The password must have at least 12 characters.",
+      "self": "You cannot delete your own account.",
+      "owner": "The main administrator (ADMIN_EMAIL) cannot be deleted here.",
+      "env": "That user is in PANEL_USERS; remove it from that variable in Vercel.",
+      "missing": "That user no longer exists."
+    }
   }
 }

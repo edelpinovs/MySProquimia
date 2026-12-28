@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { readAuthConfig } from "@/lib/auth/session";
+import { loadAuth } from "@/server/accounts";
 import { getSessionEmail } from "@/server/auth";
 import { login } from "./actions";
 
@@ -14,12 +14,17 @@ export default async function LoginPage({ params, searchParams }: PageProps<"/[l
   if (await getSessionEmail()) redirect(`/${lang}/panel`);
   const { login: t } = await getDictionary(lang);
   const { error } = await searchParams;
-  const { ready } = readAuthConfig(process.env);
+  const { ready, setupOpen } = await loadAuth();
 
   return (
     <main className="narrow">
       <h1>{t.heading}</h1>
-      {!ready && <p className="notice">{t.notConfigured}</p>}
+      {setupOpen && (
+        <p className="notice">
+          {t.setupOpen} <Link href={`/${lang}/configurar`}>{t.setupLink}</Link>
+        </p>
+      )}
+      {!ready && !setupOpen && <p className="notice">{t.notConfigured}</p>}
       {error && <p className="notice error">{t.error}</p>}
       <form action={login} className="login-form">
         <input type="hidden" name="lang" value={lang} />

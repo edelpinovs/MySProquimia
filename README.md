@@ -2,13 +2,13 @@
 
 Plataforma web de Suchel Proquimia. **Fase 1:** sitio base y panel privado de analítica de ventas, con login para pocos usuarios. **Fase 2:** catálogo público de productos, soluciones por sector y dónde comprar. Siguen el asistente de soluciones de limpieza y el módulo de marketing.
 
-| Parte                                | Quién la ve                    | Estado                          |
-| ------------------------------------ | ------------------------------ | ------------------------------- |
-| Inicio                               | Público                        | Fase 1                          |
-| Panel de analítica (`/es/panel`)     | Solo usuarios de `PANEL_USERS` | Fase 1                          |
-| Catálogo, soluciones y dónde comprar | Público                        | Fase 2 (ver `docs/CATALOGO.md`) |
-| Asistente de limpieza                | Público                        | Fase 3                          |
-| Marketing (propuestas)               | Privado                        | Fase 4                          |
+| Parte                                | Quién la ve                                               | Estado                          |
+| ------------------------------------ | --------------------------------------------------------- | ------------------------------- |
+| Inicio                               | Público                                                   | Fase 1                          |
+| Panel de analítica (`/es/panel`)     | Solo usuarios del panel (se manejan en `/es/panel/admin`) | Fase 1                          |
+| Catálogo, soluciones y dónde comprar | Público                                                   | Fase 2 (ver `docs/CATALOGO.md`) |
+| Asistente de limpieza                | Público                                                   | Fase 3                          |
+| Marketing (propuestas)               | Privado                                                   | Fase 4                          |
 
 ## Usar el panel en tu PC
 

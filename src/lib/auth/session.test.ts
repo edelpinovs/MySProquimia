@@ -5,8 +5,6 @@ import {
   createSessionToken,
   hashPassword,
   parseUsers,
-  isAdmin,
-  parseAdmins,
   readAuthConfig,
   verifySessionToken,
   type PanelUser,
@@ -71,39 +69,5 @@ describe("helpers", () => {
     expect(readAuthConfig({}).ready).toBe(false);
     expect(readAuthConfig({ PANEL_USERS: line, SESSION_SECRET: "short" }).ready).toBe(false);
     expect(readAuthConfig({ PANEL_USERS: line, SESSION_SECRET: secret }).ready).toBe(true);
-  });
-  it("readAuthConfig reads admins that also have a login", async () => {
-    const u = await user("ana@example.com", "una clave larga");
-    const line = `${u.email}:${u.salt}:${u.hash}`;
-    const config = readAuthConfig({
-      PANEL_USERS: line,
-      SESSION_SECRET: secret,
-      ADMIN_EMAIL: " Ana@Example.com ; otro@example.com",
-    });
-    expect(config.admins).toEqual(["ana@example.com"]);
-    expect(readAuthConfig({ PANEL_USERS: line, SESSION_SECRET: secret }).admins).toEqual([]);
-  });
-});
-
-describe("admins", () => {
-  const users = [
-    { email: "ana@example.com", salt: "s", hash: "h" },
-    { email: "luis@example.com", salt: "s", hash: "h" },
-  ];
-
-  it("accepts several emails, ignores unknown ones and duplicates", () => {
-    expect(parseAdmins("ana@example.com,LUIS@example.com;ana@example.com", users)).toEqual([
-      "ana@example.com",
-      "luis@example.com",
-    ]);
-    expect(parseAdmins("nadie@example.com; no-es-correo", users)).toEqual([]);
-    expect(parseAdmins(undefined, users)).toEqual([]);
-    expect(parseAdmins("", users)).toEqual([]);
-  });
-
-  it("checks whether a signed-in email is an admin", () => {
-    expect(isAdmin("Ana@example.com", ["ana@example.com"])).toBe(true);
-    expect(isAdmin("luis@example.com", ["ana@example.com"])).toBe(false);
-    expect(isAdmin(null, ["ana@example.com"])).toBe(false);
   });
 });
