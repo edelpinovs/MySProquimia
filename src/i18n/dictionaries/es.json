@@ -106,7 +106,7 @@
   },
   "panel": {
     "heading": "Analítica de ventas",
-    "sampleBanner": "Datos de ejemplo inventados. Para ver los reales, genera data/resumen.json con tools/exportar_agregados.py.",
+    "sampleBanner": "Datos de ejemplo inventados. Para ver los reales, súbelos con npm run datos:subir (ver docs/DATOS.md).",
     "signedInAs": "Sesión de",
     "logout": "Salir",
     "year": "Año",
@@ -148,7 +148,8 @@
       "nov",
       "dic"
     ],
-    "adminLink": "Administración"
+    "adminLink": "Administración",
+    "storeError": "No se pudieron leer los datos de Supabase; se muestra la copia incluida en la publicación. Revisa SUPABASE_URL y SUPABASE_SECRET_KEY en Vercel."
   },
   "admin": {
     "heading": "Administración",
@@ -177,7 +178,8 @@
     "hours": "horas",
     "dataSource": "Datos del panel",
     "dataSample": "De ejemplo (inventados)",
-    "dataReal": "Reales (resumen generado en la PC)",
+    "dataReal": "Reales (incluidos en la publicación)",
+    "dataSupabase": "Reales (subidos a Supabase)",
     "dataDate": "Generados el",
     "ok": {
       "welcome": "Listo, ya eres administrador. Desde aquí puedes agregar usuarios.",

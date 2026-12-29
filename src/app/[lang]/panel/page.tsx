@@ -10,8 +10,8 @@ import {
   resolveYear,
   yearSummary,
 } from "@/lib/analytics/compute";
-import { loadAnalytics } from "@/lib/analytics/load";
 import type { BreakdownKey } from "@/lib/analytics/types";
+import { getAnalytics } from "@/server/analytics";
 import { getSession } from "@/server/auth";
 import { logout } from "../login/actions";
 import { MonthLines, RankList, YearBars } from "./charts";
@@ -26,7 +26,7 @@ export default async function PanelPage({ params, searchParams }: PageProps<"/[l
   const { email } = session;
 
   const { panel: t } = await getDictionary(lang);
-  const data = loadAnalytics();
+  const { data, storeError } = await getAnalytics();
   const { anio } = await searchParams;
   const year = resolveYear(data, typeof anio === "string" ? anio : undefined);
   const summary = year === null ? null : yearSummary(data, year);
@@ -64,6 +64,7 @@ export default async function PanelPage({ params, searchParams }: PageProps<"/[l
         </form>
       </header>
 
+      {storeError && <p className="notice">{t.storeError}</p>}
       {data.sample && <p className="notice">{t.sampleBanner}</p>}
 
       {year !== null && summary && (

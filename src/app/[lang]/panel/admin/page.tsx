@@ -3,8 +3,8 @@ import { notFound, redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { deleteProblem, MIN_PASSWORD } from "@/lib/auth/accounts";
-import { loadAnalytics } from "@/lib/analytics/load";
 import { SESSION_TTL_SECONDS } from "@/lib/auth/session";
+import { getAnalytics } from "@/server/analytics";
 import { getSession } from "@/server/auth";
 import { addUser, deleteUser, setPassword } from "./actions";
 
@@ -24,7 +24,7 @@ export default async function AdminPage({
   const { admin: t } = await getDictionary(lang);
   const { accounts, owners, store, storeError } = session.auth;
   const canManage = Boolean(store) && !storeError;
-  const data = loadAnalytics();
+  const { data, source } = await getAnalytics();
   const query = await searchParams;
   const ok = typeof query.ok === "string" ? query.ok : undefined;
   const error = typeof query.error === "string" ? query.error : undefined;
@@ -153,7 +153,9 @@ export default async function AdminPage({
             {SESSION_TTL_SECONDS / 3600} {t.hours}
           </dd>
           <dt>{t.dataSource}</dt>
-          <dd>{data.sample ? t.dataSample : t.dataReal}</dd>
+          <dd>
+            {data.sample ? t.dataSample : source === "supabase" ? t.dataSupabase : t.dataReal}
+          </dd>
           <dt>{t.dataDate}</dt>
           <dd>{new Date(data.generatedAt).toLocaleString(lang)}</dd>
         </dl>
