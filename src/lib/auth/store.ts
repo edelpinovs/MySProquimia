@@ -3,6 +3,11 @@
 // database: Supabase (Postgres, free plan) is the main one; Upstash Redis is
 // kept as an alternative. Both are reached over their REST APIs with fetch,
 // so no extra package is needed and it also works on Cloudflare Workers.
+import {
+  supabaseConfigFromEnv,
+  supabaseRest,
+  type Fetch as SupabaseFetch,
+} from "@/lib/supabase/rest";
 
 export type Role = "admin" | "user";
 
@@ -78,7 +83,7 @@ export function memoryStore(): UserStore {
   };
 }
 
-type Fetch = (url: string, init: RequestInit) => Promise<Response>;
+type Fetch = SupabaseFetch;
 
 /** Upstash Redis through its REST API: POST a command as a JSON array. */
 export function upstashStore(
@@ -139,38 +144,7 @@ export function upstashStore(
  * sb_secret_...). Tables come from supabase/migrations: panel_users, app_settings.
  */
 export function supabaseStore(url: string, secretKey: string, fetchImpl: Fetch = fetch): UserStore {
-  const base = `${url.replace(/\/+$/, "")}/rest/v1`;
-  // New "sb_secret_" keys go only in the apikey header; legacy JWT keys also as Bearer.
-  const auth: Record<string, string> = secretKey.startsWith("sb_")
-    ? { apikey: secretKey }
-    : { apikey: secretKey, Authorization: `Bearer ${secretKey}` };
-
-  async function call(
-    path: string,
-    init: { method?: string; body?: unknown; prefer?: string } = {},
-  ) {
-    const response = await fetchImpl(`${base}/${path}`, {
-      method: init.method ?? "GET",
-      headers: {
-        ...auth,
-        "Content-Type": "application/json",
-        ...(init.prefer ? { Prefer: init.prefer } : {}),
-      },
-      ...(init.body === undefined ? {} : { body: JSON.stringify(init.body) }),
-      cache: "no-store",
-    });
-    const text = await response.text();
-    if (!response.ok) {
-      let message = String(response.status);
-      try {
-        message = (JSON.parse(text) as { message?: string }).message ?? message;
-      } catch {
-        // Keep the status code.
-      }
-      throw new Error(`User store error: ${message}`);
-    }
-    return text ? (JSON.parse(text) as unknown) : null;
-  }
+  const call = supabaseRest({ url, secretKey }, "User store error", fetchImpl);
 
   const columns = "select=email,salt,hash,role,created_at";
   const toUser = (row: unknown): StoredUser | null => {
@@ -237,9 +211,8 @@ let devStore: UserStore | null = null;
  * memory for local tests. Returns null when none is connected: then only PANEL_USERS works.
  */
 export function storeFromEnv(env: Record<string, string | undefined>): UserStore | null {
-  const supabaseUrl = env.SUPABASE_URL ?? env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseKey = env.SUPABASE_SECRET_KEY ?? env.SUPABASE_SERVICE_ROLE_KEY;
-  if (supabaseUrl && supabaseKey) return supabaseStore(supabaseUrl, supabaseKey);
+  const supabase = supabaseConfigFromEnv(env);
+  if (supabase) return supabaseStore(supabase.url, supabase.secretKey);
   const url = env.KV_REST_API_URL ?? env.UPSTASH_REDIS_REST_URL;
   const token = env.KV_REST_API_TOKEN ?? env.UPSTASH_REDIS_REST_TOKEN;
   if (url && token) return upstashStore(url, token);

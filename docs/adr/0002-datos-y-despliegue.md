@@ -22,3 +22,5 @@ Resumen de totales generado en la PC con `tools/exportar_agregados.py` (`data/re
 - Los datos reales nunca pasan por GitHub; la CI falla si alguien los versiona.
 - Actualizar los datos es correr el script y volver a publicar desde la PC.
 - No hay detalle por cliente en la web. Si hace falta, se decide en otro ADR (por ejemplo, Turso con login).
+
+> **Actualización (2026-12-29, D-013):** producción ya no se publica desde la PC. Vercel despliega cada fusión a `main` y el resumen real se sube a Supabase con `npm run datos:subir`; el servidor lo lee de ahí. Ver `docs/DATOS.md`.

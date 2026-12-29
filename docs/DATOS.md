@@ -36,12 +36,31 @@ Solo usa la biblioteca estándar de Python 3.9 o más nuevo.
 | `data/resumen.json`            | Datos reales                                              | **No**, está en `.gitignore` |
 | `src/generated/analytics.json` | Copia que usa la app; la escribe `tools/prepare-data.mjs` | No                           |
 
-`tools/prepare-data.mjs` corre solo antes de `dev`, `build`, `lint`, `typecheck` y las pruebas: usa `data/resumen.json` si existe y, si no, el ejemplo. La CI de GitHub nunca ve los datos reales.
+`tools/prepare-data.mjs` corre solo antes de `dev`, `build`, `lint`, `typecheck` y las pruebas: usa `data/resumen.json` si existe y, si no, el ejemplo. La CI de GitHub y Vercel nunca ven los datos reales, así que las publicaciones llevan el ejemplo.
 
-Al publicar, el resumen viaja dentro del código del servidor (no en los archivos públicos), y solo lo muestra el panel con sesión iniciada.
+## Subirlo a Supabase
+
+El panel publicado lee el resumen más reciente de la tabla `analytics_snapshots` de Supabase. Esa tabla tiene RLS sin políticas: solo el servidor, con la clave secreta, puede leerla. Si no hay ninguno subido o Supabase no está configurado, muestra la copia incluida en la publicación (el ejemplo, con su aviso).
+
+**Una sola vez**, crea `.env.local` en la carpeta del repo (git lo ignora) con las mismas dos variables que pusiste en Vercel:
+
+```
+SUPABASE_URL=https://xxxx.supabase.co
+SUPABASE_SECRET_KEY=sb_secret_...
+```
+
+Salen de Supabase → **Project Settings** → **API Keys**. No uses la clave `sb_publishable_`. Con este archivo, `npm run dev` también usa tu Supabase.
+
+**Cada vez:**
+
+```powershell
+npm run datos:subir
+```
+
+Sube `data/resumen.json` (o la ruta que le pases después de `--`). Antes revisa que el archivo tenga la forma correcta y que no sea el ejemplo; si algo falla, no sube nada. El panel muestra el nuevo resumen en la siguiente carga, sin volver a publicar. Los resúmenes anteriores quedan guardados en la tabla.
 
 ## Actualizar los datos
 
 1. Actualiza la base v2 en tu PC.
 2. Vuelve a correr `tools/exportar_agregados.py`.
-3. Si está publicado, vuelve a desplegar desde tu PC (`npm run vercel:deploy` o `npm run cf:deploy`).
+3. Súbelo: `npm run datos:subir`.

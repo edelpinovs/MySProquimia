@@ -106,7 +106,7 @@
   },
   "panel": {
     "heading": "Sales analytics",
-    "sampleBanner": "Made-up sample data. To see the real data, generate data/resumen.json with tools/exportar_agregados.py.",
+    "sampleBanner": "Made-up sample data. To see the real figures, upload them with npm run datos:subir (see docs/DATOS.md).",
     "signedInAs": "Signed in as",
     "logout": "Sign out",
     "year": "Year",
@@ -148,7 +148,8 @@
       "Nov",
       "Dec"
     ],
-    "adminLink": "Administration"
+    "adminLink": "Administration",
+    "storeError": "The data in Supabase could not be read, so the copy bundled with this release is shown. Check SUPABASE_URL and SUPABASE_SECRET_KEY in Vercel."
   },
   "admin": {
     "heading": "Administration",
@@ -177,7 +178,8 @@
     "hours": "hours",
     "dataSource": "Panel data",
     "dataSample": "Sample (made up)",
-    "dataReal": "Real (summary generated on the PC)",
+    "dataReal": "Real (bundled with this release)",
+    "dataSupabase": "Real (uploaded to Supabase)",
     "dataDate": "Generated on",
     "ok": {
       "welcome": "Done, you are now an administrator. You can add users from here.",

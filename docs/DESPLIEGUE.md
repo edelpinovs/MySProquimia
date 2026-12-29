@@ -1,43 +1,42 @@
 # Despliegue
 
-Hay dos opciones: **Vercel** o **Cloudflare Workers**. En las dos, el despliegue de producción se hace **desde tu PC**, porque los datos reales (`data/resumen.json`) solo existen ahí y nunca pasan por GitHub.
+Hay dos opciones: **Vercel** (la que se usa) o **Cloudflare Workers**. Los datos reales del panel nunca pasan por GitHub: se generan en tu PC y se suben a Supabase con `npm run datos:subir` ([DATOS.md](DATOS.md)).
 
 ## Vercel
 
 > El plan gratis de Vercel (Hobby) es solo para uso personal o no comercial, según sus términos. Para uso de la empresa corresponde el plan Pro, o Cloudflare (abajo).
 
-`vercel.json` apaga el despliegue automático de `main`: si conectas el repo a Vercel, un push a `main` no reemplaza producción con los datos de ejemplo. Las vistas previas de los PR siguen funcionando, con datos de ejemplo.
+El proyecto `mysproquimia` de Vercel está conectado al repo: **cada fusión a `main` publica producción sola**, y cada PR tiene su vista previa. Ya no se publica desde la PC.
 
 ### Una sola vez
 
-1. `npx vercel@latest login`
-2. `npx vercel@latest link` y crea o elige el proyecto `mysproquimia`.
-3. **Prepara la base de datos en Supabase (plan gratis).** En tu proyecto de supabase.com:
-   1. **SQL Editor** → **New query** → pega todo `supabase/migrations/20261228000000_inicial.sql` → **Run**. Crea las tablas de usuarios y ajustes, y deja listas las del catálogo y la analítica.
-   2. **Project Settings** → **API Keys**: copia la **Project URL** y una **secret key** (empieza con `sb_secret_`; también sirve la `service_role` antigua). Esa clave da acceso total: va solo en Vercel, nunca en el repo ni en una variable `NEXT_PUBLIC_`.
-   3. En Vercel → **Settings** → **Environment Variables** (Production): `SUPABASE_URL` con la URL y `SUPABASE_SECRET_KEY` con la clave (márcala como _Sensitive_).
-4. **Pon dos variables** en el proyecto → **Settings** → **Environment Variables** (entorno Production):
+1. **Revisa el proyecto en Vercel.** Abre el proyecto `mysproquimia` → **Settings** → **Git**: debe decir `edelpinovs/MySProquimia`, y en **Environments** → **Production** la rama `main`. Si tienes otro proyecto (por ejemplo `suchelproquimia`, del repo viejo), no lo uses para este sitio.
+2. **Prepara la base de datos en Supabase (plan gratis).** En tu proyecto de supabase.com:
+   1. **SQL Editor** → **New query** → pega todo `supabase/migrations/20261228000000_inicial.sql` → **Run**. Crea las tablas de usuarios, ajustes, catálogo y analítica.
+   2. **Project Settings** → **API Keys**: copia la **Project URL** y una **secret key** (empieza con `sb_secret_`; también sirve la `service_role` antigua). Esa clave da acceso total: va solo en Vercel y en tu `.env.local`, nunca en el repo ni en una variable `NEXT_PUBLIC_`.
+3. **Pon las variables** en el proyecto → **Settings** → **Environment Variables**, entorno **Production**:
+   - `SUPABASE_URL`: la Project URL.
+   - `SUPABASE_SECRET_KEY`: la secret key (márcala como _Sensitive_).
    - `ADMIN_EMAIL`: tu correo. Ese será el administrador principal.
-   - `SETUP_CODE`: una frase que inventes, de 12 caracteres o más (por ejemplo, tres palabras). Sirve una sola vez, para crear tu contraseña.
-5. Publica: `npm run vercel:deploy` (abajo).
-6. Abre `https://<tu-sitio>/es/configurar`, escribe tu correo, el `SETUP_CODE` y tu contraseña nueva. Entras directo a **Administración**. Esa página se cierra para siempre en cuanto la usas; después puedes borrar `SETUP_CODE` de Vercel.
+   - `SETUP_CODE`: una frase que inventes, de 12 caracteres o más. Sirve una sola vez, para crear tu contraseña.
+
+   No las pongas en Preview: así las vistas previas de los PR usan datos de ejemplo y no tocan tu base.
+
+4. **Publica:** fusiona el PR. Si no hay nada que fusionar, en **Deployments** abre el último de `main` → **⋯** → **Redeploy**.
+5. Abre `https://<tu-sitio>/es/configurar`, escribe tu correo, el `SETUP_CODE` y tu contraseña nueva. Entras directo a **Administración**. Esa página se cierra en cuanto la usas; después puedes borrar `SETUP_CODE` de Vercel.
+6. **Sube los datos reales** desde tu PC: `npm run datos:subir` ([DATOS.md](DATOS.md)).
 
 Desde ahí agregas, quitas y cambias contraseñas de usuarios en `/es/panel/admin`, sin comandos ni volver a publicar.
 
-**Upstash Redis** sigue funcionando como alternativa (`KV_REST_API_URL` y `KV_REST_API_TOKEN`), pero si están las dos, se usa Supabase. Si ya habías hecho el primer acceso con Upstash, al pasar a Supabase lo repites en `/es/configurar` (con `SETUP_CODE` todavía puesto) y después puedes desconectar Upstash en la pestaña **Storage** de Vercel.
+**Upstash Redis** sigue funcionando como alternativa para los usuarios (`KV_REST_API_URL` y `KV_REST_API_TOKEN`), pero si están las dos, se usa Supabase. Si ya habías hecho el primer acceso con Upstash, al pasar a Supabase lo repites en `/es/configurar` (con `SETUP_CODE` todavía puesto) y después puedes desconectar Upstash en la pestaña **Storage** de Vercel.
 
-`SESSION_SECRET` ya no hace falta: si no existe, la app crea una clave al azar y la guarda en la base. Si la defines (32 caracteres o más), se usa la tuya. `PANEL_USERS` sigue funcionando para quien ya la tenga; esos usuarios aparecen como "en PANEL_USERS" y al cambiarles la contraseña desde el panel pasan a Upstash.
+`SESSION_SECRET` ya no hace falta: si no existe, la app crea una clave al azar y la guarda en la base. Si la defines (32 caracteres o más), se usa la tuya. `PANEL_USERS` sigue funcionando para quien ya la tenga.
 
-### Cada vez que publiques
+### Día a día
 
-```powershell
-python tools/exportar_agregados.py C:\projects\sp\SuchelProquimia_v2.db
-npm run vercel:deploy
-```
-
-`vercel:deploy` construye en tu PC (`vercel build`, que usa tu `data/resumen.json`) y sube solo el resultado ya construido (`--prebuilt`). El código fuente y `data/resumen.json` no se suben como archivos: el resumen viaja dentro del código del servidor y no queda en los archivos públicos.
-
-Si cambias una variable en Vercel (`SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `ADMIN_EMAIL`, `SETUP_CODE`, `SESSION_SECRET` o `PANEL_USERS`), vuelve a correr `npm run vercel:deploy` para que tome el valor nuevo. Los usuarios que agregas desde el panel no necesitan publicar de nuevo.
+- **Cambios en el código:** se publican solos al fusionar el PR a `main`.
+- **Datos nuevos del panel:** `python tools/exportar_agregados.py …` y `npm run datos:subir`. No hace falta publicar.
+- **Cambiaste una variable en Vercel:** en **Deployments** → último de `main` → **Redeploy**, para que tome el valor nuevo.
 
 ## Cloudflare Workers
 
